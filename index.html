@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next Step</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday — 중3 학생·학부모와 컨설턴트가 함께 넘겨 보는 안내서
+   IDEA 진로 플래너: 책상 위에 펼친 플래너, 오른쪽 색 인덱스 탭으로 상담 단계를 넘김
+   PICTURE 상단 3년 연간 계획표(포스트잇), 시뮬레이터 결과는 플래너 한 장
+   COLOUR 연회색 책상, 흰 페이지, 섹션마다 파스텔 인덱스 색, 진한 남회색 글씨
+   TYPE IBM Plex Sans KR 700 + 400
+   LAYOUT 표지(제목·연간 계획) → 플래너 본문 + 오른쪽 인덱스 탭, 모바일은 위쪽 탭 */
+:root{color-scheme:light;--bg:#eef0f3;--ink:#1d2330;--soft:#5a6070;--line:#d9dce2;--tint:#f4f5f7;--acc:#e6261f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:10px}
+h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 10px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--soft);max-width:68ch}
+.scroll{overflow-x:auto}
+.tall{max-height:560px;overflow-y:auto;border:1px solid var(--line);border-radius:10px}
+.tall thead th{position:sticky;top:0;z-index:1}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+th{font-weight:700;background:var(--tint)}
+:focus-visible{outline:3px solid #0a5cff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:7px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;font-weight:700;color:var(--soft)}}
+</style>
+</head>
+<body>
+
+<style>
+.book{display:grid;grid-template-columns:minmax(0,1fr) 172px;max-width:1360px;margin:0 auto;padding:0 max(2vw,12px) 30px}
+.pages{grid-column:1;grid-row:1;position:relative;background:#fff;border-radius:18px 6px 6px 18px;box-shadow:0 1px 2px rgba(29,35,48,.06),0 14px 34px rgba(29,35,48,.08);padding-left:26px;min-width:0}
+.pages::before{content:"";position:absolute;left:9px;top:26px;bottom:26px;width:12px;background:radial-gradient(circle,#dfe2e8 4px,transparent 5px) 0 0/12px 34px repeat-y}
+.pages>section{background:none!important}
+.pages{border-top:12px solid var(--pg,#ffd3dc);transition:border-color .2s}
+.pages .band{padding-left:clamp(14px,3.4vw,48px);padding-right:clamp(14px,3vw,40px)}
+#start{--pc:#ffd3dc}#credit{--pc:#cfe2ff}#school{--pc:#cdeedb}#plan{--pc:#ffeaa8}#track{--pc:#e3d8ff}#sim{--pc:#ffd9c2}#winter{--pc:#c9eef2}#sheet{--pc:#dde1e8}#faq{--pc:#ececec}
+.nav{grid-column:2;grid-row:1;position:sticky;top:18px;align-self:start;padding-top:22px}
+.nav .scroll{display:flex;flex-direction:column;gap:6px}
+.nav a{display:block;margin-left:-6px;transition:opacity .15s;padding:11px 12px 11px 18px;border-radius:0 12px 12px 0;background:var(--tc);color:var(--ink);text-decoration:none;font-size:15px;line-height:1.3;box-shadow:inset 6px 0 6px -6px rgba(29,35,48,.25);opacity:.62}
+.nav a:hover{opacity:1}
+.nav a small{display:block;font-size:12px;font-weight:700;color:color-mix(in srgb,var(--ink) 62%,transparent)}
+.nav a span{display:block;font-weight:500}
+.nav a.on{opacity:1;margin-left:-10px;padding-left:22px;box-shadow:2px 2px 0 rgba(29,35,48,.08)}
+.nav a.on span{font-weight:700}
+.nav a.ref{margin-top:10px}
+.nav a i{display:none}
+@media(max-width:900px){
+.book{grid-template-columns:minmax(0,1fr);padding:0 0 24px}
+.nav{grid-column:1;grid-row:1;top:0;z-index:20;padding:8px 0 0;background:var(--bg)}
+.nav .scroll{flex-direction:row;overflow-x:auto;padding:0 12px;gap:4px;scrollbar-width:none}
+.nav .scroll::-webkit-scrollbar{display:none}
+.nav a{flex:none;margin:0;border-radius:12px 12px 0 0;padding:8px 12px 7px;box-shadow:none}
+.nav a.on{margin:0;padding-left:12px;box-shadow:none}
+.nav a.ref{margin:0}
+.pages{grid-row:2;border-radius:0;padding-left:0}
+.pages::before{display:none}
+}
+.stepnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+.stepnav a{display:flex;flex-direction:column;gap:2px;min-height:44px;padding:10px 16px;border:1.5px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;background:#fff;min-width:200px}
+.stepnav a:hover{border-color:var(--ink)}
+.stepnav a small{font-size:13px;color:var(--soft)}
+.stepnav a.nx{margin-left:auto;text-align:right;border-color:var(--ink);background:var(--pc,#fff)}
+.view{display:none;min-height:60vh}
+.view.on{display:block}
+</style>
+
+<style>
+.hero{padding-bottom:12px}
+.hero h1{font-size:clamp(32px,4.6vw,50px);text-wrap:balance}
+.hero .sub{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{font-size:13px;border:1px solid var(--ink);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.year{display:grid;grid-template-columns:7.5em minmax(0,1fr) minmax(0,1fr);background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(29,35,48,.06),0 10px 28px rgba(29,35,48,.07);overflow:hidden;margin-top:6px}
+.yh{font-size:14px;font-weight:700;color:var(--soft);padding:10px 14px;border-bottom:2px solid var(--ink)}
+.yl{padding:12px 14px;font-weight:700;font-size:18px;border-bottom:1px solid var(--line);background:#f7f8fa}
+.yl small{display:block;font-size:13px;font-weight:400;color:var(--soft)}
+.yc{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;padding:12px;border-bottom:1px solid var(--line);border-left:1px dashed var(--line)}
+.yc.span{grid-column:span 2}
+.n{font-style:normal;font-size:14px;padding:7px 10px;border-radius:3px;box-shadow:0 1px 0 rgba(29,35,48,.08),0 3px 6px rgba(29,35,48,.06);white-space:nowrap}
+.n:nth-child(odd){transform:rotate(-1deg)}.n:nth-child(even){transform:rotate(.8deg)}
+.c1{background:#ffe0e6}.c2{background:#dbeafe}.c3{background:#dcf5e5}.c4{background:#fff1bf}.c5{background:#ece4ff}
+.n.hot{background:#ff6b5b;color:#fff;font-weight:700}
+@media(max-width:560px){.year{grid-template-columns:4.6em minmax(0,1fr) minmax(0,1fr)}.yl{font-size:15px;padding:10px 8px}.yc{padding:8px 6px;gap:6px}.n{font-size:13px;white-space:normal;padding:5px 7px}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:10px;margin-top:14px}
+.facts div{padding:12px 14px;background:#fff;border-radius:12px}
+.facts b{display:block;font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.02em}
+.facts span{font-size:14px;color:var(--soft)}
+</style>
+<header class="band hero"><div class="wrap">
+<div class="sub">
+<h1>Next Step<br>중3 고교학점제 진로설계 가이드</h1>
+<div class="badges"><span class="badge">2027 고1 입학생</span><span class="badge">2022 개정 교육과정</span><span class="badge">2030학년도 대입</span></div>
+</div>
+<p class="lead">중3 겨울부터 고3까지, 3년의 계획을 한 권의 플래너처럼 함께 넘겨 봅니다. 색 인덱스 탭을 상담 순서대로 넘기고, 시뮬레이터에서 만든 계획 한 장을 사진으로 찍어 가세요.</p>
+<div class="year" role="img" aria-label="중3 겨울방학부터 고3까지의 연간 계획표">
+<div class="yh"></div><div class="yh">1학기</div><div class="yh">2학기</div>
+<div class="yl">중3<small>겨울방학</small></div><div class="yc span"><i class="n c1">진로 흥미·가치관 검사</i><i class="n c2">수학·영어 빈틈 메우기</i><i class="n c3">책 2권 읽고 기록</i><i class="n c4">배정 고교 편성표 읽기</i></div>
+<div class="yl">고1<small>적응·탐색</small></div><div class="yc"><i class="n c5">공통과목 기초</i><i class="n c1">과목 수요조사</i></div><div class="yc"><i class="n c5">공통과목 심화</i><i class="n hot">고2·3 수강 신청</i></div>
+<div class="yl">고2<small>선택·확장</small></div><div class="yc"><i class="n c2">일반선택</i><i class="n c3">관심 분야 탐구</i></div><div class="yc"><i class="n c2">일반·진로선택</i><i class="n c4">고3 과목 확정</i></div>
+<div class="yl">고3<small>심화·정리</small></div><div class="yc"><i class="n c3">진로·융합선택</i><i class="n c1">수시 준비</i></div><div class="yc"><i class="n c5">2029.11 수능</i><i class="n hot">2030학년도 대입</i></div>
+</div>
+<div class="facts">
+<div><b>192학점</b><span>졸업 기준 (교과 174 + 창체 18)</span></div>
+<div><b>5등급</b><span>내신 상대평가, 1등급 상위 10%</span></div>
+<div><b>통합형 수능</b><span>선택과목 없음, 통합사회·통합과학 응시</span></div>
+<div><b>고1 2학기</b><span>고2·3 과목을 신청하는 시기</span></div>
+</div>
+</div></header>
+<div class="book"><nav class="nav" aria-label="상담 단계"><div class="scroll" role="tablist"><a href="#start" role="tab" style="--tc:#ffd3dc"><i></i><small>1 · 질문 듣기</small><span>무엇이 궁금한가</span></a><a href="#credit" role="tab" style="--tc:#cfe2ff"><i></i><small>2 · 제도 이해</small><span>고교학점제 한눈에</span></a><a href="#school" role="tab" style="--tc:#cdeedb"><i></i><small>3 · 학교 보기</small><span>광주 고교 현황</span></a><a href="#plan" role="tab" style="--tc:#ffeaa8"><i></i><small>4 · 학교 보기</small><span>편성표 읽는 법</span></a><a href="#track" role="tab" style="--tc:#e3d8ff"><i></i><small>5 · 과목 잇기</small><span>계열별 과목 설계</span></a><a href="#sim" role="tab" style="--tc:#ffd9c2"><i></i><small>6 · 계획 세우기</small><span>진로 시뮬레이터</span></a><a href="#winter" role="tab" style="--tc:#c9eef2"><i></i><small>7 · 다음 행동</small><span>겨울방학 플랜</span></a><a href="#sheet" role="tab" style="--tc:#dde1e8" class="last"><i></i><small>8 · 마무리</small><span>상담 기록</span></a><a href="#faq" role="tab" style="--tc:#ececec" class="ref"><i></i><small>참고</small><span>질문·용어사전</span></a></div></nav><main class="pages">
+
+<style>
+.simgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
+@media(max-width:860px){.simgrid{grid-template-columns:minmax(0,1fr)}}
+.panel{border:1px solid var(--line);border-radius:14px;padding:18px}
+.q{margin-bottom:18px}
+.q>label,.q>.lab{display:block;font-weight:700;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:15px;min-height:44px;padding:8px 13px;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.chip i{width:12px;height:12px;border-radius:50%;flex:none}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+input[type=text],textarea,select{font:inherit;font-size:16px;width:100%;min-height:44px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:88px;resize:vertical}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:12px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:inherit;font-weight:700;min-height:44px;padding:9px 18px;border-radius:10px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--ink);color:#fff}
+.note{font-size:13px;color:var(--soft)}
+/* 결과: 플래너 한 장 */
+.ticket{position:relative;border:1px solid #d9dde4;border-radius:14px;background:#fff;box-shadow:0 1px 2px rgba(29,35,48,.05),0 12px 28px rgba(29,35,48,.08)}
+.ticket::before{content:"";position:absolute;top:-9px;left:50%;width:96px;height:20px;transform:translateX(-50%) rotate(-2deg);background:color-mix(in srgb,var(--c) 45%,#fff);opacity:.9;border-radius:2px}
+.tk-top{padding:22px 18px 12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;align-items:flex-end;border-bottom:2px solid var(--ink)}
+.tk-top small{display:block;font-size:14px;color:var(--soft)}
+.tk-top b{font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.02em}
+.tk-top .who{text-align:right;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:4px 10px}
+.tk-body{padding:4px 18px 16px}
+.stops{list-style:none;margin:0 0 14px;padding:0}
+.stops li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.stops b{font-size:15px;align-self:start;background:color-mix(in srgb,var(--c) 14%,#fff);border-radius:6px;padding:3px 8px}
+.stops span{font-size:15px}
+@media(max-width:520px){.stops li{grid-template-columns:minmax(0,1fr);gap:4px}.stops b{justify-self:start}}
+.tk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:12px 18px;border-top:1px dashed var(--line);padding-top:12px}
+.tk-grid h4{margin:0 0 4px;font-size:15px}
+.tk-grid ul{margin:0;padding-left:18px;font-size:15px}
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:0 0 12px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+@media(max-width:600px){.chain{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.chain div{padding:8px 10px;font-size:14px;border-right:1px solid var(--line);background:color-mix(in srgb,var(--c) 7%,#fff)}
+.chain small{display:block;font-size:13px;font-weight:700;color:var(--soft)}
+.tk-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;border-top:1px dashed var(--line);margin-top:12px;padding-top:10px;font-size:13px;color:var(--soft)}
+.photo{position:fixed;inset:0;z-index:50;background:#fff;overflow:auto;padding:16px max(4vw,12px) 40px;display:none}
+.photo.show{display:block}
+.photo .ticket{max-width:860px;margin:10px auto 0;font-size:17px}
+.photo .bar{max-width:860px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+</style>
+<style>
+.qgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+@media(max-width:860px){.qgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:520px){.qgrid{grid-template-columns:minmax(0,1fr)}}
+.qc{font:inherit;text-align:left;background:#fff;border:1.5px solid var(--line);border-left:8px solid var(--c);border-radius:12px;padding:16px;cursor:pointer;color:var(--ink);min-height:44px;display:flex;flex-direction:column;gap:6px}
+.qc:hover{border-color:var(--ink);border-left-color:var(--c)}
+.qc small{font-size:13px;font-weight:700;color:var(--soft)}
+.qc b{font-size:20px;line-height:1.25;letter-spacing:-.01em}
+.qc span{font-size:15px;color:var(--soft)}
+.qc em{font-style:normal;font-size:14px;font-weight:700;margin-top:auto}
+ .cnote{margin-top:26px;border:1.5px dashed #9aa2b1;border-radius:14px;background:#fafbfc}
+.cnote>summary{cursor:pointer;list-style:none;padding:14px 18px;font-weight:700;display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:44px}
+.cnote>summary::-webkit-details-marker{display:none}
+.cnote>summary::after{content:"펼치기 +";font-size:14px;font-weight:500;color:var(--soft);white-space:nowrap}
+.cnote[open]>summary::after{content:"접기 −"}
+.cnote>summary small{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.cbody{padding:0 18px 18px}
+.agenda{list-style:none;margin:8px 0 0;padding:0}
+.agenda li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.agenda time{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.agenda b{display:block}
+.case{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.case .say{margin:8px 0;padding-left:12px;border-left:3px solid var(--line);font-size:15px}
+.case .say p{margin:0 0 4px}
+.case .say em{font-style:normal;font-weight:700;margin-right:4px}
+.flowline{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:26px 0 0;counter-reset:f}
+@media(max-width:760px){.flowline{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:460px){.flowline{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.flowline div{padding:12px;font-size:15px;background:#f6f7f9;border-radius:10px}
+.flowline div::before{counter-increment:f;content:counter(f);display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:6px;background:var(--ink);color:#fff;font-size:13px;font-weight:700;margin-bottom:6px}
+.flowline b{display:block}
+.motto{margin-top:22px;font-size:clamp(19px,2.2vw,24px);font-weight:700;letter-spacing:-.01em;line-height:1.35}
+.motto span{display:block;font-size:16px;font-weight:400;color:var(--soft);margin-top:4px}
+</style>
+<section class="band" id="start"><div class="wrap">
+<h2>무엇이 가장 궁금한가요?</h2>
+<p class="lead">중학생이 자주 묻는 여섯 가지 질문입니다. 질문 속에는 정보가 부족한 것뿐 아니라 불안·기대·가치관이 함께 담겨 있습니다. 학생이 고른 질문에서 상담을 시작하세요.</p>
+<div class="qgrid" id="qgrid"></div>
+<div class="flowline">
+<div><b>질문 듣기</b>무엇이 궁금하고 불안한가</div>
+<div><b>제도 이해</b>192학점·이수 기준·대입 자료</div>
+<div><b>학교 보기</b>학교 비교와 편성표 읽기</div>
+<div><b>과목 잇기</b>대학 학습에서 거꾸로</div>
+<div><b>계획 세우기</b>시뮬레이터로 정리</div>
+<div><b>다음 행동·마무리</b>작게 실행할 한 가지</div>
+</div>
+<details class="cnote"><summary><span>컨설턴트 노트 · 40분 상담 진행표와 흔한 실수<small>학생·학부모와 함께 화면을 볼 때는 접어 두세요</small></span></summary><div class="cbody">
+<div class="two">
+<div><h3>40분 상담 진행표 (예시)</h3><ol class="agenda">
+<li><time>0~5분</time><div><b>질문 듣기</b>학생이 질문 카드를 직접 고르게 합니다. 학부모 질문은 뒤에 따로 받습니다.</div></li>
+<li><time>5~12분</time><div><b>제도 이해</b>192학점, 공통·선택 과목, 이수 기준, 대입이 보는 세 가지 자료</div></li>
+<li><time>12~20분</time><div><b>학교 보기</b>배정(희망) 학교 유형과 편성표 읽기, 필요하면 두 학교 비교</div></li>
+<li><time>20~30분</time><div><b>과목 잇기·계획 세우기</b>계열별 과목 설계를 보고 시뮬레이터로 계획 한 장 만들기</div></li>
+<li><time>30~36분</time><div><b>다음 행동</b>겨울방학 플랜에서 학생이 직접 고른 한두 가지를 약속</div></li>
+<li><time>36~40분</time><div><b>마무리</b>상담 기록 5가지 작성, 결과 화면 사진 촬영, 학부모 질문 응답</div></li>
+</ol><p class="note" style="margin-top:6px">시간은 학생 상태(A·B·C)에 따라 조절합니다. A는 질문 듣기와 탐색에, C는 과목 잇기에 시간을 더 씁니다.</p></div>
+<div><h3>흔한 실수 TOP 5와 대안</h3>
+<table class="stack"><thead><tr><th>피할 것</th><th>대신 이렇게</th></tr></thead><tbody>
+<tr><td>학교 이름이나 서열로 답하기</td><td>교육과정·프로그램·생활 여건으로 비교하게 돕기</td></tr>
+<tr><td>유망 학과를 정해 주기</td><td>학생이 좋아하고 잘하는 것에서 근거를 끌어내기</td></tr>
+<tr><td>입시 결과 숫자로 불안 키우기</td><td>3년 뒤에는 달라진다는 점을 짚고 학습 설계에 집중</td></tr>
+<tr><td>선행 진도를 권하기</td><td>중학교 빈틈 메우기와 세 가지 역량 강조</td></tr>
+<tr><td>정보만 쏟고 끝내기</td><td>학생이 직접 할 다음 행동 한 가지를 남기기</td></tr>
+</tbody></table>
+<p class="note" style="margin-top:8px">학부모와 함께 앉았을 때는 질문을 학생에게 먼저 하고, 학부모 의견은 학생 답을 들은 뒤에 묻습니다.</p></div>
+</div></div></details>
+<p class="motto">진로를 대신 정해 주지 않고, 선택할 기준을 함께 만듭니다.<span>제도는 정확하게 · 학교는 자료로 · 과목은 배움과 연결해서</span></p>
+</div></section>
+
+<section class="band" id="sim" style="background:var(--tint)"><div class="wrap">
+<h2>나의 다음 걸음 계획하기: 진로 시뮬레이터</h2>
+<p class="lead">관심 계열과 자신 있는 과목을 고르면 고1부터 고3까지의 과목 계획과 이번 겨울방학 할 일이 플래너 한 장으로 나옵니다. 입력 내용은 저장되지 않습니다.</p>
+<div class="simgrid">
+<form class="panel" id="simform" style="background:#fff">
+<div class="row2 q">
+<div><label for="nm">이름 (선택)</label><input type="text" id="nm" placeholder="예: 김서강" maxlength="12"></div>
+<div><label for="ms">중학교 (선택)</label><input type="text" id="ms" placeholder="예: ○○중학교" maxlength="20"></div>
+</div>
+<div class="q"><span class="lab" id="l-tr">관심 계열</span><div class="chips" id="trk" role="group" aria-labelledby="l-tr"></div></div>
+<div class="q"><span class="lab" id="l-sb">좋아하거나 자신 있는 과목 (여러 개)</span><div class="chips" id="sbj" role="group" aria-labelledby="l-sb"></div></div>
+<div class="row2 q">
+<div><label for="sure">지금 상태</label><select id="sure"><option value="0">A · 아직 진로가 없다</option><option value="1">B · 성적·입시가 걱정된다</option><option value="2" selected>C · 희망 전공이 뚜렷하다</option></select></div>
+<div><label for="math">수학 자신감</label><select id="math"><option value="2">높음</option><option value="1" selected>보통</option><option value="0">낮음</option></select></div>
+<div><label for="eng">영어 자신감</label><select id="eng"><option value="2">높음</option><option value="1" selected>보통</option><option value="0">낮음</option></select></div>
+<div><label for="style">공부 방식</label><select id="style"><option value="self">스스로 계획해서 한다</option><option value="help" selected>계획을 도와주면 잘한다</option></select></div>
+</div>
+<div class="btns"><button type="button" class="btn pri" id="photoBtn">사진 찍기 화면으로 크게 보기</button><button type="button" class="btn" id="resetBtn">처음 상태로</button></div>
+<p class="note" style="margin-top:10px">처음 화면은 예시 학생(IT·AI 관심, 수학·과학·정보 선택)으로 채워져 있습니다.</p>
+</form>
+<div id="ticketBox" aria-live="polite"></div>
+</div>
+</div></section>
+<div class="photo" id="photo" role="dialog" aria-modal="true" aria-label="결과 크게 보기"><div class="bar"><b>이 화면을 사진으로 찍어 가세요</b><button type="button" class="btn" id="closePhoto">닫기</button></div><div id="photoTicket"></div></div>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.bars .r{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.2em;gap:8px;align-items:center;padding:5px 0;font-size:15px}
+.bars .t{height:20px;background:var(--tint);border-radius:4px;overflow:hidden}
+.bars .t i{display:block;height:100%;background:var(--ink)}
+.bars .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:8px 0 18px}
+@media(max-width:600px){.flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.flow div{padding:12px;border-left:6px solid var(--ink);background:var(--tint);margin:0 4px 6px 0}
+.flow b{display:block}
+.flow span{font-size:14px;color:var(--soft)}
+.grade{display:flex;height:46px;border-radius:8px;overflow:hidden;margin:8px 0 4px}
+.yr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:6px solid var(--ink)}
+@media(max-width:700px){.yr{grid-template-columns:minmax(0,1fr)}}
+.yr div{padding:12px 14px 4px 0}
+.yr ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.tt{border-collapse:separate;border-spacing:4px;min-width:420px}
+.tt th,.tt td{border:0;text-align:center;padding:10px 4px;font-size:14px;border-radius:6px}
+.tt th{background:none}
+.tc{display:inline-block;border-radius:6px;padding:2px 9px;font-size:14px;font-weight:700;margin-right:6px}
+.adm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+@media(max-width:700px){.adm{grid-template-columns:minmax(0,1fr)}}
+.adm div{border:1px solid var(--line);border-radius:12px;padding:14px}
+.adm b{display:block;font-size:18px}
+.adm span{font-size:15px;color:var(--soft)}
+.grade div{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;white-space:nowrap}
+</style>
+<section class="band" id="credit"><div class="wrap">
+<h2>고교학점제 한눈에: 3년 동안 192학점을 채웁니다</h2>
+<p class="lead">1학점은 50분 수업 16회입니다. 고1은 공통과목으로 기초를 다지고, 고2·3은 내가 고른 선택과목으로 시간표를 짭니다.</p>
+<div class="flow">
+<div><b>공통과목</b><span>고1 · 공통국어·공통수학·공통영어·한국사·통합사회·통합과학·과학탐구실험 (각 1·2)</span></div>
+<div style="border-color:#0a5cff"><b>일반선택</b><span>교과의 기본 · 대수, 미적분Ⅰ, 확률과 통계, 물리학, 문학 등</span></div>
+<div style="border-color:#00a05a"><b>진로선택</b><span>심화·진로 · 미적분Ⅱ, 기하, 경제, 세포와 물질대사 등</span></div>
+<div style="border-color:#ffb400"><b>융합선택</b><span>교과 융합·실생활 · 실용 통계, 기후변화와 환경생태 등</span></div>
+</div>
+<div class="two">
+<div>
+<h3>교과(군)별 필수 이수 학점: 84학점</h3>
+<div class="bars" id="reqbars"></div>
+<p class="note" style="margin-top:8px">나머지 자율 이수 90학점을 진로에 맞게 고릅니다. 국어·수학·영어 합계는 81학점을 넘을 수 없습니다.</p>
+</div>
+<div>
+<h3>성적은 어떻게 나오나요</h3>
+<p>모든 과목에 성취도(A~E)가 나오고, 대부분 과목에는 5등급 상대평가 등급이 함께 적힙니다.</p>
+<div class="grade" aria-label="5등급 비율: 1등급 10%, 2등급 24%, 3등급 32%, 4등급 24%, 5등급 10%">
+<div style="flex:10;background:#e6261f">1</div><div style="flex:24;background:#ff6b00">2등급</div><div style="flex:32;background:#ffb400;color:#111">3등급</div><div style="flex:24;background:#00a05a">4등급</div><div style="flex:10;background:#0a5cff">5</div></div>
+<p class="note">누적 비율 1등급 10% · 2등급 34% · 3등급 66% · 4등급 90% · 5등급 100%</p>
+<p style="margin-top:10px">사회·과학 융합선택 9과목, 체육·예술, 과학탐구실험, 교양은 성취도만 적습니다.</p>
+<h3 style="margin-top:14px">학점을 받으려면 (2026학년도 개선안)</h3>
+<table class="stack"><thead><tr><th>구분</th><th>이수 기준</th></tr></thead><tbody>
+<tr><td>고1 공통과목</td><td>출석률 3분의 2 이상 <b>그리고</b> 학업성취율 40% 이상</td></tr>
+<tr><td>선택과목</td><td>출석률 3분의 2 이상</td></tr>
+<tr><td>미이수 시</td><td>보충 지도, 온라인 플랫폼 학점 취득 가능</td></tr>
+</tbody></table>
+</div>
+</div>
+<h3 style="margin-top:30px">고등학교 3년, 학년마다 과제가 다릅니다</h3>
+<div class="yr">
+<div><b>1학년 · 적응과 탐색</b><ul><li>공통과목 중심 학습</li><li>기초학력과 학습 습관 만들기</li><li>2학년 과목선택 준비</li></ul></div>
+<div><b>2학년 · 선택과 확장</b><ul><li>선택과목·이동수업 경험</li><li>관심 분야 학습 쌓기</li><li>3학년 과목선택 준비</li></ul></div>
+<div><b>3학년 · 심화와 정리</b><ul><li>배운 내용의 심화</li><li>전형에 맞춘 입시 준비</li><li>고교 학습 경험 정리</li></ul></div>
+</div>
+<div class="two" style="margin-top:22px">
+<div>
+<h3>2학년 시간표는 이렇게 생겼어요 (가상)</h3>
+<div class="scroll"><table class="tt" id="tt"></table></div>
+<p class="note" style="margin-top:6px">학교마다 기호와 운영 방식이 다릅니다. 창의적 체험활동(자율·자치, 동아리, 진로)은 별도 시간에 운영됩니다.</p>
+</div>
+<div>
+<h3>시간표를 읽는 세 가지 신호</h3>
+<p><span class="tc" style="background:#eef0f3">공통</span> 우리 반 친구들과 함께 듣는 학급 수업입니다.</p>
+<p><span class="tc" style="background:#ffe3cc">선택 A~E</span> 내가 고른 과목에 따라 교실을 옮기는 이동수업 묶음입니다.</p>
+<p><span class="tc" style="background:#fff;border:1px dashed #5a6070">동아리·자율 / 공강</span> 정규 수업 외 시간입니다.</p>
+<p style="margin-top:12px"><b>오해 바로잡기</b> 고교학점제라고 모든 교시가 이동수업은 아닙니다. 학급 수업, 선택 수업, 활동이 한 시간표에 섞여 있습니다.</p>
+</div>
+</div>
+<h3 style="margin-top:30px" id="admit">대입은 무엇을 보나요: 내신이냐 수능이냐보다 세 가지 자료</h3>
+<div class="adm">
+<div><b>교과 성적</b><span>과목별 성취도와 5등급 석차등급. 교과 전형의 중심 자료입니다.</span></div>
+<div><b>과목 이수</b><span>어떤 과목을 어떤 순서로 들었는지. 전공 관련 권장과목 이수가 여기서 드러납니다.</span></div>
+<div><b>학생부 활동</b><span>세특, 창체, 행동특성. 학생부종합전형에서 학업·진로·공동체 역량의 근거가 됩니다.</span></div>
+</div>
+<p class="note" style="margin-top:8px">수능은 2028 체제의 통합형으로 치르고, 전형마다 수능 최저기준 여부가 다릅니다. 중3에게 대입 자료는 미래 전형을 예측하는 자료가 아니라 고교 학습을 설계하는 참고자료입니다.</p>
+</div></section>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px}
+.tcard{border:1px solid var(--line);border-top:8px solid var(--c);border-radius:12px;padding:18px}
+.tcard .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:14px 22px;margin-top:12px}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:2px 8px;margin:0 4px 5px 0;font-size:14px;background:#fff}
+.uvt td:nth-child(4){font-weight:700}
+.warn{border:1px solid var(--line);border-left:6px solid #e6261f;border-radius:0 12px 12px 0;padding:12px 16px;background:#fff}
+.warn ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+.explore{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 22px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+@media(max-width:600px){.explore{grid-template-columns:minmax(0,1fr)}}
+.explore h4{margin:0 0 6px}
+.explore ul{margin:0;padding-left:18px;font-size:15px}
+.pill.k{border-color:var(--c);box-shadow:inset 4px 0 0 var(--c)}
+</style>
+<section class="band" id="track" style="background:var(--tint)"><div class="wrap">
+<h2>계열별 과목 설계: 고2·3에 무엇을 고를까</h2>
+<p class="lead">수능 수학 범위인 대수·미적분Ⅰ·확률과 통계는 모든 계열이 기본으로 듣는 것을 권합니다. 굵은 왼쪽 선이 있는 과목은 해당 계열 대학들이 자주 권장하는 과목입니다(일반적 경향). 실제 대학 자료는 아래 광주 지역대학 표에서 확인하세요.</p>
+<div class="tabs chips" id="ttabs" role="tablist" aria-label="계열 선택"></div>
+<div id="tview"></div>
+<p class="note" style="margin-top:10px">대학·학과별 권장과목은 해마다 바뀝니다. 고1 2학기 과목선택 전에 대입정보포털 '어디가'와 희망 대학의 전공 연계 과목 안내를 꼭 확인하세요.</p>
+<h3 style="margin-top:30px">광주 지역대학 2028 반영 교과 찾아보기</h3>
+<p class="lead">「2028 모집단위별 반영과목 및 대학별 권장과목」 자료집에 실린 광주교대·전남대(광주)·조선대 모집단위입니다. 이 대학들은 핵심·권장을 나누지 않고 반영 교과를 함께 제시했습니다.</p>
+<div class="gjctl" style="max-width:640px">
+<div><label for="uvu">대학</label><select id="uvu"><option value="">전체</option><option>광주교대</option><option>전남대</option><option>조선대</option></select></div>
+<div><label for="uvq">학과·교과 검색</label><input type="text" id="uvq" placeholder="예: 간호, 생명과학"></div>
+</div>
+<div class="scroll tall"><table class="stack uvt" id="uvt"><thead><tr><th>대학</th><th>단과대</th><th>모집단위</th><th>반영 교과·과목</th></tr></thead><tbody></tbody></table></div>
+<p class="note" id="uvc" style="margin-top:6px"></p>
+<div class="two" style="margin-top:18px">
+<div class="warn"><b>권장과목 표를 입시 정답표로 쓰지 않습니다</b><ul>
+<li>권장과목은 지원 자격이 아닙니다. 이수하지 않았다고 지원할 수 없는 것은 아닙니다.</li>
+<li>이 자료는 2028학년도 기준입니다. 2027 입학생은 2030학년도에 지원하므로 그때 대학 안내로 다시 확인합니다.</li>
+<li>희망 학교에 실제로 개설되는지, 학생의 흥미와 학습 준비도에 맞는지 함께 따집니다.</li>
+<li>학교에 없는 과목은 공동교육과정·빛고을온학교 같은 대체 경로를 찾습니다.</li></ul></div>
+<div class="warn"><b>자료집 비고 읽기</b><ul>
+<li><b>전남대</b> 교과는 해당 과목군 전체를 뜻합니다. 예: 물리학 = 물리학, 역학과 에너지, 전자기와 양자 / 생명과학 = 생명과학, 세포와 물질대사, 생물의 유전 / 사회 = 지리·역사·일반사회·윤리 과목 전체.</li>
+<li><b>전남대</b> 일반·진로 선택 과목 위주로 평가에 활용하며, 관련 교과의 일반선택 과목을 먼저 이수하도록 권장합니다.</li>
+<li><b>조선대</b> 모집단위 관련 교과의 일반선택 과목을 먼저 이수하도록 권장합니다.</li></ul></div>
+</div>
+</div></section>
+
+<style>
+.gjbar{display:flex;height:54px;border-radius:10px;overflow:hidden;margin:14px 0 6px}
+.gjbar div{display:flex;flex-direction:column;justify-content:center;padding:0 10px;color:#fff;font-size:13px;line-height:1.2;white-space:nowrap;overflow:hidden}
+.gjbar b{font-size:18px}
+.gjf{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.gjgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media(max-width:980px){.gjgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.gjgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:400px){.gjgrid{grid-template-columns:minmax(0,1fr)}}
+.gu{border-top:5px solid var(--ink);padding-top:8px}
+.gu h3{font-size:17px;display:flex;justify-content:space-between}
+.gu h3 span{font-weight:400;color:var(--soft);font-size:14px}
+.sc{display:flex;gap:8px;align-items:flex-start;padding:5px 0;border-bottom:1px solid var(--line);font-size:15px}
+.sc i{width:12px;height:12px;border-radius:3px;flex:none;margin-top:6px}
+.sc small{color:var(--soft);font-size:13px;white-space:nowrap;margin-left:auto}
+.typetbl td:first-child{white-space:nowrap}
+.gjctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:10px;margin-bottom:12px;max-width:760px}
+.gjctl label{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+.cmpsel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;max-width:640px;margin:8px 0 12px}
+.cmpsel label{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+.cmp{min-width:560px}
+.cmp th:first-child,.cmp td:first-child{width:28%;font-weight:700;background:var(--tint)}
+.cmp td{vertical-align:middle}
+.cmp input,.cmp select{min-height:40px;font-size:15px}
+.gjt .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gjt td:first-child{font-weight:700}
+.tg{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.tg i{width:11px;height:11px;border-radius:3px}
+.sx{display:inline-block;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:1px 9px;white-space:nowrap}
+.mf{display:flex;height:8px;border-radius:4px;overflow:hidden;min-width:70px;margin-top:4px;background:var(--tint)}
+@media(max-width:600px){.gjt .num{text-align:left}}
+</style>
+<section class="band" id="school"><div class="wrap">
+<h2>광주 고등학교 현황: 68개교 중 일반고가 46곳</h2>
+<p class="lead">학교알리미에 공시된 광주 5개 구 고등학교를 유형별로 나눴습니다. 2027학년도 고입은 대부분 마무리 단계이므로, 배정 후에는 우리 학교 교육과정 편성표를 먼저 읽어 두세요.</p>
+<div class="gjbar" id="gjbar" aria-label="광주 고등학교 유형별 학교 수"></div>
+<div class="gjf chips" id="gjf" role="group" aria-label="유형으로 거르기"></div>
+<div class="gjctl">
+<div><label for="gjgu">구</label><select id="gjgu"><option value="">전체</option><option>광산구</option><option>남구</option><option>동구</option><option>북구</option><option>서구</option></select></div>
+<div><label for="gjsex">학생 구성</label><select id="gjsex"><option value="">전체</option><option value="공학">남녀공학</option><option value="남">남학생만</option><option value="여">여학생만</option></select></div>
+<div><label for="gjq">학교 이름</label><input type="text" id="gjq" placeholder="예: 서강"></div>
+</div>
+<div class="scroll tall"><table class="stack gjt" id="gjt"><thead><tr><th>학교</th><th>구</th><th>유형</th><th>설립</th><th>학생 구성</th><th class="num">학생 수</th><th class="num">남 : 여</th></tr></thead><tbody></tbody></table></div>
+<p class="note" id="gjcount" style="margin-top:8px"></p>
+<p class="note" style="margin-top:10px">출처: 학교알리미 학교별 공시정보(2026.12.3 조회). 설립은 국·공·사립, 학생 구성과 학생 수는 2026학년도 성별 학생 수 공시(4월 1일 기준) 기준이며 특수학급 학생은 괄호 수치로 제외했습니다. 개설 과목 수는 학교알리미에서 학교별로 일관되게 확인할 수 없어(학업성취 공시는 보안문자 확인 필요, 평가계획은 학년별 묶음 파일 공시가 많음) 표에 넣지 않았습니다. 수완고·전남고는 학교알리미에 일반고로 분류되어 있으나 2024년 자율형 공립고 2.0으로 지정되어 자율형 공립고로 묶었습니다. '국제고등학교'는 학교 이름이며 국제고(특목고)가 아닌 사립 일반고입니다. 방송통신고 등 기타 학교는 제외했습니다.</p>
+<div class="two" style="margin-top:26px">
+<div class="scroll"><table class="stack typetbl"><thead><tr><th>유형</th><th>광주 학교</th><th>과목선택 관점에서 볼 점</th></tr></thead><tbody>
+<tr><td>일반고</td><td>46교, 평준화 지역으로 지원 후 배정</td><td>학교마다 개설 과목이 달라 편성표 확인이 필수, 부족한 과목은 공동교육과정·빛고을온학교로 보완</td></tr>
+<tr><td>자율형 공립고</td><td>광주고·광주제일고·상일여고·수완고·전남고 5교, 선배정 지원</td><td>학교 특화 과목과 대학·기관 연계 프로그램 확인</td></tr>
+<tr><td>과학고</td><td>광주과학고, 전기 모집</td><td>수학·과학 심화 중심 편성</td></tr>
+<tr><td>예고·체고</td><td>광주예술고·광주체육고</td><td>실기 중심, 보통 교과 선택 폭과 대입 방향 확인</td></tr>
+<tr><td>마이스터고</td><td>소프트웨어·자동화설비 2교</td><td>산업 수요 맞춤 직업 교육, 취업 후 진학 경로</td></tr>
+<tr><td>특성화고</td><td>12교</td><td>직업 교육, 특성화고 졸업자 대상 대입 전형 확인</td></tr>
+<tr><td>자사고·외고·국제고</td><td>광주 내 해당 학교 없음</td><td>희망 시 타 시도 전국·광역 단위 모집 학교를 별도 확인</td></tr>
+</tbody></table></div>
+<div>
+<h3>배정 발표 후 체크리스트</h3>
+<div id="afterList"></div>
+<p class="note">학교 홈페이지의 '교육과정 편성표'나 '선택과목 안내서'에서 확인할 수 있습니다.</p>
+</div>
+</div>
+<h3 style="margin-top:30px">좋은 학교보다 나에게 맞는 학교: 세 가지 관점</h3>
+<div class="adm">
+<div><b>교육과정</b><span>어떤 과목을 언제 배우나? 지정 과목과 선택 과목은? 관심 과목이 실제로 열리나?</span></div>
+<div><b>학교 프로그램</b><span>교과와 이어진 탐구·동아리가 있나? 누구나 참여할 수 있나? 일회성 행사인가, 이어지는 학습인가?</span></div>
+<div><b>학습·생활 여건</b><span>통학은 어떤가? 학습 지원 체계는? 학생의 학습 습관과 맞나?</span></div>
+</div>
+<h3 style="margin-top:26px">두 학교 나란히 비교하기</h3>
+<p class="note" style="font-size:15px">학교의 우열을 가리는 표가 아니라, 학생에게 중요한 조건을 찾는 연습입니다. 위 칸은 학교알리미 자료로 자동으로 채워지고, 아래 칸은 상담하며 적습니다.</p>
+<div class="cmpsel"><div><label for="cpa">학교 1</label><select id="cpa"></select></div><div><label for="cpb">학교 2</label><select id="cpb"></select></div></div>
+<div class="scroll"><table class="cmp" id="cmp"></table></div>
+</div></section>
+
+<style>
+.pmodes{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.pt{min-width:720px;font-size:14px}
+.pt th,.pt td{padding:7px 6px;border-bottom:1px solid var(--line)}
+.pt th{text-align:center;white-space:nowrap}
+.pt td.c{text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pt td.k{white-space:nowrap;color:var(--soft)}
+.pt tr.grp td{background:#fafafa}
+.pt .ty{font-size:12px;border-radius:4px;padding:1px 6px;white-space:nowrap;border:1px solid var(--line)}
+.pt tr.hl td{background:color-mix(in srgb,var(--hc) 14%,#fff)}
+.pt tr.hl td:first-child{box-shadow:inset 5px 0 0 var(--hc)}
+.pt tr.dim td{color:#a3a8b3}
+.pt tfoot td{font-weight:700;background:var(--tint)}
+.pt .sub{display:block;font-size:13px;color:var(--soft);font-weight:400}
+.pt mark{background:color-mix(in srgb,#e6261f 18%,#fff);color:inherit;border-radius:3px;padding:0 2px}
+.explain{border-left:5px solid var(--ink);padding:10px 14px;background:var(--tint);border-radius:0 10px 10px 0;margin:12px 0 0;min-height:66px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;border:4px solid var(--ink);display:flex;align-items:center;justify-content:center;font-weight:700;background:#fff}
+.steps b{display:block}
+.myth td:first-child{font-weight:700}
+.prq td:nth-child(3){color:var(--soft);text-align:center;width:2em}
+.prq td:first-child{font-weight:700;white-space:nowrap}
+@media(max-width:600px){.prq td:nth-child(3){display:none}}
+</style>
+<section class="band" id="plan"><div class="wrap">
+<h2>교육과정 편성표 읽는 법: 3년 시간표의 설계도</h2>
+<p class="lead">편성표는 우리 학교가 3년 동안 어떤 과목을 어느 학기에 몇 학점씩 여는지 적은 표입니다. 입학 연도별로 따로 만들므로 반드시 <b>2027학년도 입학생용</b>을 보세요. 학교 홈페이지 교육과정 메뉴나 학교알리미 '2-가. 학교교육과정 편성·운영 및 평가에 관한 사항'에서 찾을 수 있습니다.</p>
+<h3 style="margin-top:18px">예시 편성표로 연습하기</h3>
+<p class="note" style="font-size:15px">아래 버튼을 누르면 해당 부분이 표에서 강조됩니다. 예시는 가상의 일반고 편성표이며 실제 학교와 다릅니다.</p>
+<div class="pmodes chips" id="pmodes" role="group" aria-label="강조할 부분"></div>
+<div class="explain" id="pexp" aria-live="polite" style="margin:0 0 12px"></div>
+<div class="scroll"><table class="pt" id="pt"><thead><tr><th>구분</th><th>교과(군)</th><th style="text-align:left">과목</th><th>1-1</th><th>1-2</th><th>2-1</th><th>2-2</th><th>3-1</th><th>3-2</th><th>계</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<div class="two" style="margin-top:28px">
+<div>
+<h3>읽는 순서 6단계</h3>
+<ol class="steps">
+<li><div><b>총 학점부터 확인</b>3년 합계가 192학점(교과 174 + 창체 18)인지, 학기마다 몇 학점인지 봅니다. 보통 학기당 교과 29학점 안팎에 창체 3학점입니다.</div></li>
+<li><div><b>고1 공통과목은 모두 같다</b>고1 1·2학기는 공통국어·공통수학·공통영어·한국사·통합사회·통합과학·과학탐구실험이 대부분을 차지합니다. 고1 때 고를 과목은 거의 없습니다.</div></li>
+<li><div><b>학교 지정 과목 찾기</b>선택군에 묶이지 않은 과목은 모든 학생이 듣습니다. 국어·수학·영어의 일반선택이 보통 여기에 들어갑니다.</div></li>
+<li><div><b>선택군의 '택n'을 읽기</b>같은 학기의 한 선택군 안에서 n과목만 고릅니다. 같은 선택군에 있는 두 과목은 같은 학기에 함께 듣기 어렵다는 뜻입니다.</div></li>
+<li><div><b>선수과목 순서 확인</b>미적분Ⅰ 다음 미적분Ⅱ, 물리학 다음 역학과 에너지처럼 일반선택이 진로선택보다 앞 학기에 있는지 봅니다. 내 계열 핵심 과목이 끊기지 않고 이어지는지가 중요합니다.</div></li>
+<li><div><b>학교 밖 과목 표시 확인</b>편성표 아래쪽의 공동교육과정·빛고을온학교 안내를 봅니다. 우리 학교에 없는 과목은 여기서 들을 수 있습니다.</div></li>
+</ol>
+</div>
+<div>
+<h3>상담에서 자주 나오는 오해</h3>
+<table class="stack myth"><thead><tr><th>오해</th><th>실제</th></tr></thead><tbody>
+<tr><td>편성표에 있으면 반드시 열린다</td><td>수강 신청 인원이 적으면 폐강되거나 공동교육과정으로 옮겨질 수 있습니다.</td></tr>
+<tr><td>선배 편성표와 같다</td><td>입학 연도마다 다릅니다. 2027 입학생용을 따로 확인하세요.</td></tr>
+<tr><td>과목이 많을수록 좋은 학교다</td><td>개수보다 내 계열 핵심 과목과 선수과목 순서가 갖춰졌는지가 중요합니다.</td></tr>
+<tr><td>선택은 고2 때 한다</td><td>신청은 보통 고1 1학기 수요조사부터 시작해 고1 2학기에 마무리됩니다.</td></tr>
+<tr><td>수능 과목은 알아서 들어간다</td><td>대수·미적분Ⅰ·확률과 통계, 영어Ⅰ·Ⅱ 등이 어느 학기에 있는지 직접 확인해야 수능 준비 시기를 잡을 수 있습니다.</td></tr>
+</tbody></table>
+<h3 style="margin-top:18px">편성표에서 꼭 체크할 것</h3>
+<div id="planCk"></div>
+</div>
+</div>
+<h3 style="margin-top:30px">먼저 들으면 좋은 과목 순서</h3>
+<p class="note" style="font-size:15px">일반선택에서 기초를 배운 뒤 진로선택으로 이어지는 권장 순서입니다. 학교와 교육청 안내에 따라 다를 수 있습니다.</p>
+<div class="scroll"><table class="stack prq"><thead><tr><th>교과</th><th>먼저 (일반선택)</th><th></th><th>다음 (진로·융합선택)</th></tr></thead><tbody>
+<tr><td>수학</td><td>대수 → 미적분Ⅰ</td><td>→</td><td>미적분Ⅱ, 기하, 인공지능 수학, 경제 수학</td></tr>
+<tr><td>수학</td><td>확률과 통계</td><td>→</td><td>실용 통계</td></tr>
+<tr><td>물리</td><td>물리학</td><td>→</td><td>역학과 에너지, 전자기와 양자</td></tr>
+<tr><td>화학</td><td>화학</td><td>→</td><td>물질과 에너지, 화학 반응의 세계</td></tr>
+<tr><td>생명과학</td><td>생명과학</td><td>→</td><td>세포와 물질대사, 생물의 유전</td></tr>
+<tr><td>지구과학</td><td>지구과학</td><td>→</td><td>지구시스템과학, 행성우주과학</td></tr>
+<tr><td>영어</td><td>영어Ⅰ → 영어Ⅱ</td><td>→</td><td>심화 영어, 영어 발표와 토론, 영미 문학 읽기</td></tr>
+<tr><td>국어</td><td>독서와 작문, 문학</td><td>→</td><td>주제 탐구 독서, 문학과 영상</td></tr>
+<tr><td>사회</td><td>사회와 문화 / 현대사회와 윤리</td><td>→</td><td>사회문제 탐구 / 윤리와 사상</td></tr>
+</tbody></table></div>
+<h3 style="margin-top:30px">학교에 없는 과목은 어떻게 배울까</h3>
+<div class="adm">
+<div><b>학교 간 공동교육과정</b><span>여러 학교가 함께 개설합니다. 소인수 과목이나 우리 학교에 없는 과목을 거점학교 대면 수업 등으로 듣습니다.</span></div>
+<div><b>빛고을온학교</b><span>실시간 쌍방향 온라인 수업입니다. 학교 교육과정과 연계되며 학년·시간표 요건을 확인해야 합니다.</span></div>
+<div><b>학교 밖 교육</b><span>학교 밖 기관과 연계한 학습입니다. 교육감 승인 등 요건과 학점 인정 방식을 확인합니다.</span></div>
+</div>
+<div class="two" style="margin-top:16px">
+<div><h3>"신청할 수 있다"까지 확인하기</h3><div id="outCk"></div></div>
+<div class="warn" style="align-self:start"><b>상담 포인트</b><ul><li>편성표에 없다고 바로 수강할 수 있는 것은 아닙니다.</li><li>실제 운영 과목과 신청 자격은 학기별 공지로 확인합니다.</li><li>학교 교육과정부(담당 교사)에 신청 시기를 미리 물어 두세요.</li></ul></div>
+</div>
+</div></section>
+
+<style>
+.weeks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+@media(max-width:860px){.weeks{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:520px){.weeks{grid-template-columns:minmax(0,1fr)}}
+.wk{padding:20px 14px 8px;border:1px solid var(--line);border-radius:12px;position:relative;background:#fff}
+.wk::before{content:"";position:absolute;top:-9px;left:50%;width:76px;height:18px;transform:translateX(-50%) rotate(-2deg);background:#c9eef2;border-radius:2px}
+.wk:nth-child(2)::before{background:#ffe0e6;transform:translateX(-50%) rotate(1.5deg)}
+.wk:nth-child(3)::before{background:#fff1bf}
+.wk:nth-child(4)::before{background:#dbeafe;transform:translateX(-50%) rotate(1deg)}
+.wk h3{margin-top:10px}
+.wk .when{font-size:14px;color:var(--soft)}
+.pft{min-width:760px;background:#fff;border-radius:12px;overflow:hidden}
+.pft th{font-size:14px;text-align:left}
+.pft th:first-child,.pft td:first-child{width:8em;font-weight:700;background:#f7f8fa}
+.pft td{padding:6px}
+.pft textarea{min-height:58px;font-size:15px;padding:6px 8px;border-radius:8px}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:15px;cursor:pointer}
+.ck input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:#111418}
+.ck input:checked+span{text-decoration:line-through;color:var(--soft)}
+</style>
+<section class="band" id="winter" style="background:var(--tint)"><div class="wrap">
+<h2>중3 겨울방학: 세 가지 역량 + 학습 기초</h2>
+<p class="lead">고등학교 입학 전에는 진로를 빨리 정하는 것보다 스스로 공부하고 탐색하는 힘이 먼저입니다. 각 역량마다 작게 실행할 수 있는 행동부터 체크해 보세요. 학습 기초는 진도보다 중학교 빈틈 메우기가 우선입니다.</p>
+<div class="weeks" id="weeks"></div>
+<h3 style="margin-top:34px">나의 3년 플래너</h3>
+<p class="note" style="font-size:15px">학생이 직접 채우는 3년 계획입니다. 저장되지 않으니 다 채운 뒤 사진으로 남기세요. '시뮬레이터 결과로 채우기'를 누르면 과목 칸에 시뮬레이터 계획이 들어갑니다.</p>
+<div class="btns" style="margin:10px 0"><button type="button" class="btn" id="pfFill">시뮬레이터 결과로 채우기</button><button type="button" class="btn" id="pfClear">비우기</button></div>
+<div class="scroll"><table class="pft" id="pft"></table></div>
+
+</div></section>
+
+<style>
+.ws{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+@media(max-width:760px){.ws{grid-template-columns:minmax(0,1fr)}}
+.ws .panel{background:#fff}
+.qtech{margin-bottom:22px;max-width:900px}
+.qtech td:first-child{color:var(--soft)}
+.rate{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:8px;align-items:center;padding:4px 0}
+.rate .dots{display:flex;gap:6px;flex-wrap:wrap}
+.rate button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font:inherit;cursor:pointer;color:var(--ink)}
+.rate button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+</style>
+<section class="band" id="sheet"><div class="wrap">
+<h2>1:1 상담 워크시트</h2>
+<p class="lead">상담하면서 화면에 바로 적습니다. 저장되지 않으니 마친 뒤 사진으로 남기세요. 상담의 성과는 명쾌한 정답보다 학생이 실천할 구체적인 다음 행동입니다.</p>
+<div class="qtech">
+<h3>컨설턴트 질문법: 결론 대신 판단 근거를 끌어내는 질문</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>바로 답하기</th><th>선택을 돕기</th></tr></thead><tbody>
+<tr><td>"A고가 더 좋아요."</td><td>"고등학교에서 어떤 수업을 배우고 싶나요?"</td></tr>
+<tr><td>"성적이 좋으면 그 과목을 고르세요."</td><td>"좋아하는 과목과 잘하는 과목은 각각 무엇인가요?"</td></tr>
+<tr><td>"유망 학과부터 정하세요."</td><td>"대학 이후에 어떤 일을 해 보고 싶나요?"</td></tr>
+</tbody></table></div>
+</div>
+<div class="ws">
+<div class="panel">
+<h3>학생이 적어요</h3>
+<div class="q"><label for="w1">내가 시간 가는 줄 모르고 하는 일</label><input type="text" id="w1"></div>
+<div class="q"><label for="w2">주변에서 잘한다고 듣는 일</label><input type="text" id="w2"></div>
+<div class="q"><label for="w3">관심 있는 직업이나 학과 (최대 3개)</label><input type="text" id="w3"></div>
+<div class="q"><span class="lab">과목별 자신감 (1 낮음 ~ 5 높음)</span><div id="rates"></div></div>
+<div class="q"><span class="lab">고등학교에서 해 보고 싶은 것</span><div id="wants"></div></div>
+</div>
+<div class="panel">
+<h3>컨설턴트가 적어요: 마무리 기록 5가지</h3>
+<div class="q"><span class="lab" id="l-stt">학생 상태</span><div class="chips" id="wstate" role="group" aria-labelledby="l-stt"></div><p class="note" id="wsHint" style="margin-top:6px"></p></div>
+<div class="q"><label for="c1">① 학생의 가장 중요한 질문</label><textarea id="c1"></textarea></div>
+<div class="q"><label for="c2">② 학생이 말한 관심·강점·가치관</label><textarea id="c2"></textarea></div>
+<div class="q"><label for="c3">③ 함께 확인한 자료 / 더 확인할 자료</label><textarea id="c3"></textarea></div>
+<div class="q"><label for="c4">④ 학생이 직접 할 다음 행동 (한 가지)</label><textarea id="c4"></textarea></div>
+<div class="q"><label for="c7">⑤ 다음 상담에서 확인할 질문</label><textarea id="c7"></textarea></div>
+<div class="row2"><div><label for="c5">상담일</label><input type="text" id="c5"></div><div><label for="c6">컨설턴트</label><input type="text" id="c6"></div></div>
+<div class="btns" style="margin-top:14px"><button type="button" class="btn" id="clearWs">모두 지우기</button></div>
+</div>
+</div>
+<details class="cnote"><summary><span>컨설턴트 노트 · 학생 유형별 상담 사례 (가상)<small>A 진로 없음 · B 성적·입시 걱정 · C 전공 뚜렷</small></span></summary><div class="cbody">
+<div class="adm" style="grid-template-columns:repeat(auto-fit,minmax(17em,1fr))">
+<div class="case"><b>A · 아직 진로가 없는 지우</b><span class="note" style="display:block">좋아하는 과목: 영어, 미술 · 학부모: "뭘 시켜야 할지 모르겠어요"</span>
+<div class="say"><p><em>지우</em>하고 싶은 게 없어요.</p><p><em>컨설턴트</em>시간 가는 줄 모르고 하는 일은 뭐예요?</p><p><em>지우</em>그림 그리면서 영어 노래 듣는 거요.</p><p><em>컨설턴트</em>그럼 '디자인'과 '언어' 두 갈래를 이번 겨울에 가볍게 살펴볼까요?</p></div>
+<span style="font-size:15px"><b>다음 행동</b> 두 분야 학과 홈페이지 교육과정표 하나씩 읽기. 고2에서 수학 3과목과 사회·과학 일반선택을 넓게 유지하도록 안내</span></div>
+<div class="case"><b>B · 성적과 입시가 걱정인 민준</b><span class="note" style="display:block">수학 자신감 낮음 · 학부모: "내신 5등급제면 불리하지 않나요?"</span>
+<div class="say"><p><em>민준</em>고등학교 가면 수학 망할 것 같아요.</p><p><em>컨설턴트</em>고1 첫 시험 범위가 어디까지인지 같이 볼까요?</p><p><em>학부모</em>선행을 몇 학기 해야 하나요?</p><p><em>컨설턴트</em>진도보다 중3 이차함수 빈틈부터 메우는 게 먼저입니다.</p></div>
+<span style="font-size:15px"><b>다음 행동</b> 중3 수학 빈틈 점검과 공통수학1 개념 1회독. 배정 학교 편성표로 고1 과목과 학습량 확인</span></div>
+<div class="case"><b>C · 간호학과가 목표인 서연</b><span class="note" style="display:block">과학·영어 선호 · 학부모: "어떤 과목을 꼭 들어야 하나요?"</span>
+<div class="say"><p><em>서연</em>간호학과 가려면 뭘 들어야 해요?</p><p><em>컨설턴트</em>간호학과는 대학에서 무엇을 배울까요? 해부·생리, 미생물, 통계가 있어요.</p><p><em>컨설턴트</em>광주 지역대학 표를 보면 전남대는 영어·수학·과학, 조선대는 영어·과학이에요.</p></div>
+<span style="font-size:15px"><b>다음 행동</b> 배정 학교에 생명과학·화학 진로선택이 열리는지 편성표로 확인. 없으면 공동교육과정 경로 메모</span></div>
+</div></div></details>
+</div></section>
+
+<style>
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px;list-style-position:outside}
+.faq details p{max-width:75ch}
+.cols{columns:2 26em;column-gap:36px}
+.cols details{break-inside:avoid}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(19em,1fr));gap:10px}
+.gl div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.gl b{display:block}
+.gl span{font-size:15px;color:var(--soft)}
+</style>
+<section class="band faq" id="faq" style="background:var(--tint)"><div class="wrap">
+<h2>자주 묻는 질문과 용어 풀이</h2>
+<div class="cols" id="faqs"></div>
+<h3 style="margin-top:30px">고교학점제 용어사전</h3>
+<p class="note" style="font-size:15px">상담 중 낯선 말이 나오면 여기서 찾아보세요.</p>
+<div class="gjctl" style="max-width:420px"><div><label for="glq">용어 검색</label><input type="text" id="glq" placeholder="예: 석차, 세특"></div></div>
+<div class="gl" id="gl"></div>
+</div></section>
+
+</main></div>
+<footer class="band" style="padding-block:24px"><div class="wrap note">
+<p>기준일 2026년 12월 3일. 근거: 2022 개정 교육과정 총론, 2028 대학입시제도 개편 확정안(교육부, 2023.12), 고교학점제 안착 지원 대책(교육부, 2026.1), 2028 모집단위별 반영과목 및 대학별 권장과목 자료집, 중학교 1:1 컨설팅 지원단 교사 연수자료(2026.11), 학교알리미(2026.12.3 조회). 2030학년도 대입의 세부 사항과 대학별 권장과목은 해당 연도 대교협 기본사항과 대학 발표로 최종 확인하세요. 이 자료는 상담 참고용이며 합격 가능성을 판단하지 않습니다.</p>
+</div></footer>
+
+<script>
+{
+const T=[
+{id:"med",n:"의약·보건",c:"#e6261f",maj:"의예, 치의예, 한의예, 약학, 간호, 보건행정",g2:["대수","미적분Ⅰ","확률과 통계","화학","생명과학","물리학"],k2:["화학","생명과학","미적분Ⅰ"],g3:["미적분Ⅱ","기하","화학 반응의 세계","물질과 에너지","세포와 물질대사","생물의 유전","인간과 심리"],k3:["세포와 물질대사","생물의 유전","화학 반응의 세계","미적분Ⅱ"],act:"질병·약물 관련 탐구 보고서, 생명윤리 독서 토론",tip:"화학·생명과학 진로선택을 2과목 이상 이어서 듣는 구성이 일반적입니다. 비수도권 지역인재전형은 중학교부터 거주·재학 요건이 붙습니다."},
+{id:"eng",n:"IT·AI·공학",c:"#0a5cff",maj:"컴퓨터·AI, 전기전자, 기계, 반도체, 건축",g2:["대수","미적분Ⅰ","확률과 통계","물리학","화학","정보"],k2:["물리학","미적분Ⅰ","정보"],g3:["미적분Ⅱ","기하","역학과 에너지","전자기와 양자","인공지능 수학","인공지능 기초","데이터 과학"],k3:["미적분Ⅱ","기하","역학과 에너지","전자기와 양자"],act:"간단한 프로그램·데이터 분석 프로젝트, 물리 실험 탐구",tip:"공학 계열은 미적분Ⅱ·기하와 물리 진로선택을 핵심으로 보는 대학이 많습니다."},
+{id:"nat",n:"자연과학",c:"#00a05a",maj:"수학, 물리, 화학, 생명과학, 지구환경",g2:["대수","미적분Ⅰ","확률과 통계","물리학","화학","생명과학","지구과학"],k2:["미적분Ⅰ","희망 학과 과학 일반선택"],g3:["미적분Ⅱ","기하","희망 학과 과학 진로선택 2과목","지구시스템과학","기후변화와 환경생태","융합과학 탐구"],k3:["미적분Ⅱ","희망 학과 과학 진로선택 2과목"],act:"과학 기사 비평, 장기 관찰·실험 기록",tip:"희망 학과와 같은 과학 과목을 일반선택에서 진로선택까지 끊기지 않게 이어 가세요."},
+{id:"biz",n:"경영·경제",c:"#ffb400",maj:"경영, 경제, 회계, 무역, 통계",g2:["대수","미적분Ⅰ","확률과 통계","사회와 문화","세계시민과 지리"],k2:["미적분Ⅰ","확률과 통계"],g3:["경제","경제 수학","실용 통계","금융과 경제생활","국제 관계의 이해","미적분Ⅱ"],k3:["경제","경제 수학"],act:"지역 상권·소비 데이터 조사, 경제 신문 스크랩",tip:"경제학과 상위권 대학은 미적분Ⅱ까지 권하는 경우가 있습니다."},
+{id:"hum",n:"인문·어문",c:"#8b5a2b",maj:"국어국문, 영어영문, 사학, 철학, 외국어",g2:["문학","독서와 작문","화법과 언어","영어Ⅱ","영어 독해와 작문","세계사","현대사회와 윤리"],k2:["문학","영어Ⅱ"],g3:["주제 탐구 독서","영미 문학 읽기","심화 영어","윤리와 사상","인문학과 윤리","동아시아 역사 기행","제2외국어","인간과 철학"],k3:["주제 탐구 독서","영미 문학 읽기"],act:"한 작가 깊이 읽기, 번역 비교, 역사 사료 탐구",tip:"국어·영어 진로선택과 제2외국어를 꾸준히 이어 가면 전공 적합성이 잘 드러납니다."},
+{id:"soc",n:"사회·법·행정·미디어",c:"#00a3a3",maj:"정치외교, 행정, 법, 사회, 심리, 미디어",g2:["사회와 문화","세계시민과 지리","현대사회와 윤리","세계사","확률과 통계"],k2:["사회와 문화","확률과 통계"],g3:["정치","법과 사회","국제 관계의 이해","사회문제 탐구","매체 의사소통","인간과 심리","실용 통계"],k3:["정치","법과 사회"],act:"지역 사회 문제 설문 조사, 토론·모의 의회",tip:"설문 분석에 쓰이는 확률과 통계·실용 통계를 함께 들으면 탐구의 질이 올라갑니다."},
+{id:"edu",n:"교육",c:"#ff6b00",maj:"초등교육, 국어·영어·수학·과학교육",g2:["전공 교과 일반선택","사회와 문화","확률과 통계"],k2:["전공 교과 일반선택"],g3:["교육의 이해","인간과 심리","전공 교과 진로선택 (예: 수학교육은 미적분Ⅱ·기하)"],k3:["교육의 이해","전공 교과 진로선택"],act:"멘토링·학습 도우미 활동, 교육 정책 비교",tip:"사범대는 가르칠 교과의 심화 과목 이수 여부를 중요하게 봅니다."},
+{id:"art",n:"예체능·디자인",c:"#d6337a",maj:"미술, 디자인, 음악, 체육, 영상",g2:["예술·체육 일반선택","문학","사회와 문화","확률과 통계","생명과학 (스포츠과학)"],k2:["예술·체육 일반선택"],g3:["미술 창작","미술과 매체","음악과 미디어","스포츠 과학","문학과 영상","미디어 영어"],k3:["미술과 매체","스포츠 과학"],act:"포트폴리오 정리, 작품·공연 감상 비평 글쓰기",tip:"실기 준비와 내신의 균형을 고1부터 계획하고, 희망 대학의 실기·교과 반영 방식을 일찍 확인하세요."}];
+const S=["국어","수학","영어","사회","과학","정보","예체능"];
+const SCORE={국어:{hum:2,edu:1,soc:1},수학:{eng:2,nat:2,biz:2,med:1},영어:{hum:2,soc:1,biz:1},사회:{soc:2,biz:1,hum:1,edu:1},과학:{med:2,nat:2,eng:1},정보:{eng:3},예체능:{art:3}};
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const $=id=>document.getElementById(id);
+const DEF={tr:"eng",sb:["수학","과학","정보"]};
+let st={tr:DEF.tr,sb:[...DEF.sb]};
+
+
+
+/* 시뮬레이터 */
+const trk=$("trk"),sbj=$("sbj");
+trk.innerHTML=T.map(t=>`<button type="button" class="chip" data-t="${t.id}" aria-pressed="false"><i style="background:${t.c}"></i>${t.n}</button>`).join("")+`<button type="button" class="chip" data-t="none" aria-pressed="false">아직 모르겠어요</button>`;
+sbj.innerHTML=S.map(s=>`<button type="button" class="chip" data-s="${s}" aria-pressed="false">${s}</button>`).join("");
+const rank=()=>{const sc={};T.forEach(t=>sc[t.id]=0);st.sb.forEach(s=>{const m=SCORE[s]||{};for(const k in m)sc[k]+=m[k];});return T.slice().sort((a,b)=>sc[b.id]-sc[a.id]);};
+/* 2028 모집단위별 반영과목 및 대학별 권장과목 자료집 — 광주 지역(광주교대·전남대 광주캠퍼스·조선대) / [대학, 단과대, 모집단위, 반영 교과·과목] */
+const UV=`광주교대|전 모집단위|초등교육과|전 과목 (초등교과교육에 필요한 균형 있는 교과 이수·성취)
+전남대|간호대학|간호학과|영어, 수학, 과학
+전남대|경영대학|경영학부|수학, 사회
+전남대|경영대학|경제학부|수학, 영어, 사회
+전남대|공과대학|건축학부|수학, 영어, 사회
+전남대|공과대학|토목공학과, 기계공학과, 전자컴퓨터공학부, 전기공학과|수학, 물리학
+전남대|공과대학|환경에너지공학과, 고분자융합소재공학부|수학, 화학
+전남대|공과대학|에너지자원공학과, 신소재공학부, 화학공학부|수학, 물리학, 화학
+전남대|공과대학|산업공학과|수학, 영어
+전남대|공과대학|생물공학과|수학, 화학, 생명과학
+전남대|농업생명과학대학|응용식물학과, 원예생명공학과, 응용생물학과, 산림자원학과, 농생명화학과, 식품공학과, 분자생명공학과, 동물자원학부|영어, 화학, 생명과학
+전남대|농업생명과학대학|임산공학과|수학, 영어, 생명과학
+전남대|농업생명과학대학|조경학과|영어, 생명과학, 지구과학 (행성우주과학 불요)
+전남대|농업생명과학대학|지역·바이오시스템공학과|수학, 물리학
+전남대|농업생명과학대학|바이오에너지공학과|영어, 화학, 생명과학
+전남대|농업생명과학대학|농업경제학과|수학, 영어, 사회
+전남대|농업생명과학대학|융합바이오시스템기계공학과|수학, 물리학, 생명과학
+전남대|사범대학|국어교육과|국어
+전남대|사범대학|영어교육과|영어
+전남대|사범대학|교육학과|국어, 영어, 사회
+전남대|사범대학|유아교육과|국어, 영어
+전남대|사범대학|지리교육과|국어, 영어, 지리
+전남대|사범대학|역사교육과|국어, 역사
+전남대|사범대학|윤리교육과|윤리
+전남대|사범대학|수학교육과|수학
+전남대|사범대학|물리교육과|수학, 물리학
+전남대|사범대학|화학교육과|수학, 화학
+전남대|사범대학|생물교육과|영어, 생명과학
+전남대|사범대학|지구과학교육과|수학, 물리학, 지구과학
+전남대|사범대학|가정교육과|사회, 화학, 기술·가정/정보
+전남대|사범대학|특수교육학부|국어, 사회, 윤리
+전남대|사회과학대학|정치외교학과, 사회학과, 심리학과, 행정학과|영어, 사회
+전남대|사회과학대학|문헌정보학과, 미디어커뮤니케이션학과|국어, 영어, 사회
+전남대|사회과학대학|지리학과|지리
+전남대|사회과학대학|문화인류고고학과|영어, 사회, 역사
+전남대|생활과학대학|생활복지학과|국어, 영어, 사회
+전남대|생활과학대학|식품영양과학부|화학, 생명과학
+전남대|생활과학대학|의류학과|영어, 화학, 기술·가정/정보
+전남대|수의과대학|수의예과|영어, 화학, 생명과학
+전남대|약학대학|약학부|수학, 화학, 생명과학
+전남대|의과대학|의학과|수학, 영어, 생명과학
+전남대|인문대학|국어국문학과|국어
+전남대|인문대학|영어영문학과|영어, 사회
+전남대|인문대학|독일언어문학과|영어, 독일어
+전남대|인문대학|불어불문학과|영어, 프랑스어
+전남대|인문대학|중어중문학과|국어, 중국어, 한문
+전남대|인문대학|일어일문학과|일본어
+전남대|인문대학|사학과|역사
+전남대|인문대학|철학과|국어, 윤리
+전남대|자연과학대학|수학과|수학, 물리학
+전남대|자연과학대학|통계학과|수학, 영어
+전남대|자연과학대학|물리학과|수학, 영어, 물리학
+전남대|자연과학대학|지구환경과학부|수학, 물리학, 지구과학
+전남대|자연과학대학|생물학과|영어, 화학, 생명과학
+전남대|자연과학대학|화학과|화학
+전남대|자연과학대학|생명과학기술학부|영어, 화학, 생명과학
+전남대|AI융합대학|인공지능학부, 빅데이터융합학과|수학, 영어
+전남대|AI융합대학|미래모빌리티학과|수학, 물리학
+전남대|자율전공학부(4년)|자율전공학부|국어, 영어
+전남대|치의학전문대학원|치의학 학석사통합과정|수학, 화학, 생명과학
+조선대|글로벌인문대학|국어국문학부 국어국문학전공, 문예창작학과|국어, 사회
+조선대|글로벌인문대학|영어영문학과|영어
+조선대|글로벌인문대학|역사문화학과|사회, 한국사
+조선대|글로벌인문대학|일본어과, 아시아언어문화학부 중국어문화전공|국어, 영어, 사회
+조선대|글로벌인문대학|글로벌비즈니스커뮤니케이션학과, K-컬쳐공연·기획학과|국어, 영어
+조선대|자연과학·공공보건안전대학|반도체화학과, 생명과학과|과학
+조선대|자연과학·공공보건안전대학|의생명과학부, 식품영양학과|영어, 과학
+조선대|자연과학·공공보건안전대학|경찰행정학과|영어, 사회
+조선대|자연과학·공공보건안전대학|상담심리학과, 언어치료학과|국어, 영어
+조선대|자연과학·공공보건안전대학|작업치료학과|영어, 수학
+조선대|자연과학·공공보건안전대학|소방재난관리학과|수학, 과학
+조선대|법사회대학|법학과, 공공인재법무학과, 미디어커뮤니케이션학과|국어, 사회
+조선대|법사회대학|행정복지학부|영어, 사회
+조선대|법사회대학|정치외교학과|사회
+조선대|경상대학|경영학부|영어, 수학
+조선대|경상대학|경제학과|수학, 사회
+조선대|경상대학|무역학과|영어, 사회
+조선대|공과대학|건축공학과|수학
+조선대|공과대학|건축학과(5년제)|수학, 사회
+조선대|공과대학|기계공학과, 항공우주공학과, 선박해양공학과, 생명화학공학과, 신소재공학과, 전기공학과, 환경공학과, 전자공학과, 토목공학과|수학, 과학
+조선대|IT융합대학|컴퓨터공학전공, 정보통신공학전공, 정보보안전공, 모빌리티SW전공|수학, 과학
+조선대|IT융합대학|인공지능공학전공|영어, 수학
+조선대|사범대학|국어교육과|국어
+조선대|사범대학|영어교육과|영어
+조선대|사범대학|특수교육과|국어, 수학
+조선대|사범대학|수학교육과|수학
+조선대|사범대학|물리교육과|과학, 수학
+조선대|사범대학|화학교육과, 생물교육과|과학
+조선대|사범대학|지구과학교육과|수학, 과학
+조선대|사범대학|교육학과|국어, 영어
+조선대|의과대학|의예과|수학, 과학
+조선대|의과대학|간호학과|영어, 과학
+조선대|치과대학|치의예과|수학, 과학
+조선대|약학대학|약학과|수학, 과학
+조선대|미술대학|현대조형미디어전공, 가구·도자기디자인전공, 시각문화큐레이터전공, 섬유·패션디자인전공|국어, 사회
+조선대|미술대학|디자인공학과|국어
+조선대|체육대학|체육학과, 태권도학과|국어
+조선대|체육대학|스포츠산업학과|국어, 영어
+조선대|자유전공학부|자유전공학부|영어`.split("\n").map(l=>l.split("|"));
+/* 계열별 광주 지역대학 예시 (모집단위 이름 일부) */
+const UEX={med:["의학과","의예과","약학부","간호학과"],eng:["전자컴퓨터공학부","컴퓨터공학전공","인공지능학부","신소재공학부"],nat:["생물학과","화학과","수학과","반도체화학과"],biz:["경영학부","경제학부","통계학과","무역학과"],hum:["국어국문학과","영어영문학과","사학과","철학과"],soc:["정치외교학과","행정복지학부","미디어커뮤니케이션학과","법학과"],edu:["초등교육과","교육학과","수학교육과","영어교육과"],art:["체육학과","디자인공학과","스포츠산업학과","현대조형미디어전공"]};
+const uFind=k=>UV.filter(r=>r[2].split(", ").some(x=>x===k||x.startsWith(k))).slice(0,1).map(r=>({u:r[0],n:k,s:r[3]}));
+const RV={med:["일반생물학·일반화학·통계","생명과학·화학·수학","수학·과학 기초, 과학 기사 읽기"],
+eng:["미적분학·일반물리·프로그래밍","수학·물리학·정보","수학 기초 다지기, 간단한 코딩 경험"],
+nat:["미적분학·일반물리·일반화학·실험","수학·희망 과학 과목","수학·과학 기초, 관찰 기록 습관"],
+biz:["경제원론·회계원리·경영통계","수학·경제·확률과 통계","수학 기초, 경제 뉴스 읽기"],
+hum:["언어학 개론·문학사·원전 강독","국어·영어·역사·윤리","꾸준한 독서와 글쓰기"],
+soc:["정치학·사회학 개론, 조사방법·통계","사회 과목·확률과 통계","시사 읽기, 근거 있는 글쓰기"],
+edu:["교육학 개론·교과교육론·교육심리","가르칠 교과의 심화 과목, 교육의 이해","설명하며 공부하기, 멘토링 경험"],
+art:["실기·이론·매체 활용","예술·체육 과목, 문학·미디어 과목","실기 꾸준히, 감상 기록"]};
+const NA=[{k:"A",t:"아직 진로가 없음",q:"좋아하는 과목과 활동은 무엇인가요?",a:["관심 분야 두 가지를 정해 탐색하기","관련 직업·학과 자료 읽기"]},
+{k:"B",t:"성적·입시가 걱정됨",q:"고등학교에서 어떤 배움을 원하나요?",a:["고교 교육과정의 학습량 비교해 보기","배정 학교 편성표 함께 확인하기"]},
+{k:"C",t:"희망 전공이 뚜렷함",q:"그 학과는 대학에서 무엇을 배우나요?",a:["권장과목과 학교 개설 과목 비교하기","학교에 없으면 대체 학습 경로 확인하기"]}];
+const ticket=()=>{const unknown=st.tr==="none";const r=rank();const t=unknown?r[0]:T.find(x=>x.id===st.tr);const alt=unknown?r[1]:null;
+const name=$("nm").value.trim(),ms=$("ms").value.trim(),sure=+$("sure").value,ma=+$("math").value,en=+$("eng").value,sty=$("style").value;
+const na=NA[sure],rv=RV[t.id];
+const todo=[];
+if(sure===0||unknown)todo.push("커리어넷 직업흥미·가치관 검사 후 관심 분야 2개 적기");
+todo.push(ma==0?"중3 이차방정식·이차함수 복습 후 공통수학1 다항식 개념":ma==1?"공통수학1 개념서 1회독 (다항식·방정식·부등식)":"공통수학1 개념 + 심화 문제, 공통수학2 예습은 그다음");
+todo.push(en==0?"중학 문법 총정리와 매일 짧은 지문 1개 읽기":en==1?"고1 수준 독해 습관, 어휘 하루 30개":"모의고사 수준 독해와 영어 원서 1권 읽기");
+todo.push(`${t.n} 관련 책 1권 읽고 질문 3개와 한 쪽 기록 남기기`);
+todo.push(sty==="self"?"주간 계획표를 스스로 만들고 일요일에 점검·수정":"보호자와 함께 주간 계획표 만들고 매일 체크");
+const k=new Set([...t.k2,...t.k3]);const pills=a=>a.map(x=>`<span class="pill${k.has(x)?" k":""}">${esc(x)}</span>`).join("");
+const msg=unknown?`아직 정하지 않아도 괜찮습니다. 자신 있는 과목으로 보면 <b>${t.n}</b>, <b>${alt.n}</b> 계열이 가깝습니다. 고2에서 수학 3과목과 과학 일반선택 2과목 이상을 유지하면 진로가 바뀌어도 갈아타기 쉽습니다.`:sure==0?`${t.n}을 탐색 계열로 두고, 고1 1학기 동안 관련 활동을 해 보며 확인하세요.`:t.tip;
+const ux=(UEX[t.id]||[]).flatMap(uFind).slice(0,3);
+const d=new Date();const ds=`${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}`;
+return `<div class="ticket" style="--c:${t.c}">
+<div class="tk-top"><div><small>${unknown?"탐색 계획":"나의 계획"} · 상태 ${na.k} ${na.t}</small><b>${t.n}${unknown?" · "+alt.n:""}</b></div><div class="who">${name?esc(name):"이름 미입력"}${ms?"<br>"+esc(ms):""}</div></div>
+<div class="tk-body">
+<ol class="stops">
+<li><b>이번 겨울 (중3)</b><span>자기주도 습관 · 독서 · 진로 탐색 + 수학·영어 빈틈 메우기</span></li>
+<li><b>고1 · 공통과목</b><span>적응과 탐색. 공통과목 기초를 다지고 2학기에 고2·3 과목 신청</span></li>
+<li><b>고2 · 일반선택</b><span>${pills(t.g2)}</span></li>
+<li><b>고3 · 진로·융합선택</b><span>${pills(t.g3)}</span></li>
+<li><b>도착 · 2030학년도 대입</b><span>${t.maj}</span></li>
+</ol>
+<div class="chain"><div><small>관심 분야</small>${t.n}</div><div><small>대학에서 배우는 것 (예)</small>${rv[0]}</div><div><small>고교 과목</small>${rv[1]}</div><div><small>지금 중학교에서</small>${rv[2]}</div></div>
+<div class="tk-grid">
+<div><h4>이번 겨울방학 할 일</h4><ul>${todo.slice(0,5).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+<div><h4>다음 상담까지 (상태 ${na.k})</h4><p style="font-size:15px;margin-bottom:4px">생각해 올 질문: ${na.q}</p><ul>${na.a.map(x=>`<li>${x}</li>`).join("")}</ul>
+<h4 style="margin-top:8px">광주 지역대학 예시 · 2028 반영 교과</h4><ul>${ux.map(x=>`<li>${x.u} ${x.n}: ${x.s}</li>`).join("")}</ul></div>
+</div>
+<p style="font-size:15px;margin-top:10px"><b>한 줄 조언</b> ${msg}</p>
+<div class="tk-foot"><span>왼쪽 굵은 선 과목은 이 계열에서 자주 권장되는 과목</span><span>${ds} · Next Step</span></div>
+</div></div>`;};
+
+const render=()=>{trk.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===st.tr));sbj.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed",st.sb.includes(b.dataset.s)));
+const h=ticket();$("ticketBox").innerHTML=h;if($("photo").classList.contains("show"))$("photoTicket").innerHTML=h;};
+trk.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;st.tr=b.dataset.t;render();});
+sbj.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const s=b.dataset.s;st.sb=st.sb.includes(s)?st.sb.filter(x=>x!==s):[...st.sb,s];render();});
+$("simform").addEventListener("input",render);$("simform").addEventListener("change",render);
+$("resetBtn").addEventListener("click",()=>{st={tr:DEF.tr,sb:[...DEF.sb]};$("nm").value="";$("ms").value="";$("sure").value="2";$("math").value="1";$("eng").value="1";$("style").value="help";render();});
+$("photoBtn").addEventListener("click",()=>{$("photoTicket").innerHTML=ticket();$("photo").classList.add("show");$("closePhoto").focus();});
+const closeP=()=>{$("photo").classList.remove("show");$("photoBtn").focus();};
+$("closePhoto").addEventListener("click",closeP);document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("photo").classList.contains("show"))closeP();});
+render();
+
+/* 필수 이수 학점 */
+const REQ=[["국어",8],["수학",8],["영어",8],["한국사",6],["사회",8],["과학",10],["체육",10],["예술",10],["기술·가정/정보/제2외국어/한문/교양",16]];
+$("reqbars").innerHTML=REQ.map(([n,v])=>`<div class="r"><span>${n.length>8?"기가·정보·외국어·교양":n}</span><div class="t"><i style="width:${v/16*100}%"></i></div><span class="v">${v}학점</span></div>`).join("");
+
+/* 계열 탭 */
+let cur="med";
+/* 계열별 중3 탐색 활동·추천 도서 (예시) */
+const EX={med:{a:["보건소·병원 직업 체험이나 과학관 생명과학 프로그램 참여","건강·의료 기사 3편 스크랩하고 궁금한 점 적기"],b:["『숨결이 바람 될 때』 폴 칼라니티","『아픔이 길이 되려면』 김승섭"]},
+eng:{a:["엔트리·스크래치로 간단한 프로그램 하나 만들기","생활 속 기계·전자제품의 원리 하나 조사하기"],b:["『코드』 찰스 펫졸드","『공학이란 무엇인가』 성풍현 외"]},
+nat:{a:["한 가지 주제를 2주 동안 관찰하고 기록하기","과학관·대학 과학 캠프 프로그램 참여"],b:["『코스모스』 칼 세이건","『이기적 유전자』 리처드 도킨스"]},
+biz:{a:["용돈 기록을 한 달간 정리하고 소비 패턴 분석하기","동네 가게 몇 곳의 같은 물건 가격 비교 조사"],b:["『괴짜경제학』 스티븐 레빗·스티븐 더브너","『넛지』 리처드 탈러·캐스 선스타인"]},
+hum:{a:["한 작가의 작품 세 편을 읽고 공통점 정리하기","지역 역사 유적을 답사하고 기록 남기기"],b:["『소피의 세계』 요슈타인 가아더","『사피엔스』 유발 하라리"]},
+soc:{a:["뉴스 하나를 골라 서로 다른 입장 정리하기","학급·학교의 작은 문제를 설문으로 조사하기"],b:["『정의란 무엇인가』 마이클 샌델","『팩트풀니스』 한스 로슬링"]},
+edu:{a:["동생이나 친구에게 한 단원을 설명하며 가르쳐 보기","학교 멘토링·학습 도우미 활동 참여"],b:["『가르칠 수 있는 용기』 파커 J. 파머","『죽은 시인의 사회』 N. H. 클라인바움"]},
+art:{a:["작품·공연·경기 감상문을 꾸준히 쓰기","내 작품이나 기록을 모은 포트폴리오 폴더 만들기"],b:["『서양미술사』 E. H. 곰브리치","『디자인의 디자인』 하라 켄야"]}};
+const tv=()=>{const t=T.find(x=>x.id===cur);const k=new Set([...t.k2,...t.k3]);const p=a=>a.map(x=>`<span class="pill${k.has(x)?" k":""}">${x}</span>`).join("");
+$("ttabs").innerHTML=T.map(x=>`<button type="button" class="chip" role="tab" aria-selected="${x.id===cur}" aria-pressed="${x.id===cur}" data-t="${x.id}"><i style="background:${x.c}"></i>${x.n}</button>`).join("");
+$("tview").innerHTML=`<div class="tcard" style="--c:${t.c};background:#fff"><h3>${t.n} 계열</h3><p class="note" style="font-size:15px">관련 학과: ${t.maj}</p>
+<div class="meta"><div><h4 style="margin:0 0 6px">고1 · 공통과목</h4><p style="font-size:15px">모든 계열 동일. 공통수학1·2와 ${["med","nat","eng"].includes(t.id)?"통합과학1·2":"통합사회1·2"} 성취를 특히 챙기세요.</p></div>
+<div><h4 style="margin:0 0 6px">고2 · 일반선택</h4>${p(t.g2)}</div>
+<div><h4 style="margin:0 0 6px">고3 · 진로·융합선택</h4>${p(t.g3)}</div>
+<div><h4 style="margin:0 0 6px">고교에서 해 볼 탐구</h4><p style="font-size:15px">${t.act}</p><p style="font-size:15px"><b>포인트</b> ${t.tip}</p></div></div><div class="explore"><div><h4>중3이 지금 해 볼 탐색 활동</h4><ul>${EX[t.id].a.map(x=>`<li>${x}</li>`).join("")}</ul></div><div><h4>함께 읽어 볼 책 (예시)</h4><ul>${EX[t.id].b.map(x=>`<li>${x}</li>`).join("")}</ul></div></div></div>`;};
+$("ttabs").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;cur=b.dataset.t;tv();});tv();
+
+/* 광주 고교 현황 (학교알리미 2026.12.3 조회) — 유형: g 일반고, a 자율형 공립고, s 과학·예술·체육고, m 마이스터고, t 특성화고 / 설립: 국·공·사 / 남·여 학생 수 */
+const GT={g:["일반고","#111418"],a:["자율형 공립고","#0a5cff"],s:["과학·예술·체육고","#00a05a"],m:["마이스터고","#ff6b00"],t:["특성화고","#d6337a"]};
+const GJ={"광산구":"광일 g 사 178 69|광주소프트웨어마이스터 m 공 153 48|광주자동화설비마이스터 m 공 170 41|광주전자공업 t 공 691 128|광주진흥 g 사 659 0|동명 t 사 132 83|명진 g 사 248 136|보문 g 사 409 458|비아 t 사 357 470|성덕 g 공 416 530|수완 a 공 401 435|숭덕 g 사 392 463|운남 g 공 400 426|장덕 g 공 464 544|전남공업 t 공 403 116|정광 g 사 445 584|첨단 g 공 433 514",
+"남구":"광주동성 g 사 574 0|광주석산 g 사 599 0|광주수피아여자 g 사 0 605|광주여자상업 t 사 0 359|광주인성 g 사 597 0|대광여자 g 사 0 524|대성여자 g 사 0 622|동아여자 g 사 0 585|동일미래과학 t 사 256 328|문성 g 사 616 0|서진여자 g 사 0 277|설월여자 g 사 0 550|송원 g 사 539 0|송원미래인재 t 사 35 314|송원여자 g 사 0 544|숭의과학기술 t 사 324 172|호남삼육 g 사 126 110",
+"동구":"광주 a 공 595 0|살레시오여자 g 사 0 514|전남여자 g 공 0 544|조선대학교부속 g 사 530 0|조선대학교여자 g 사 0 545",
+"북구":"고려 g 사 585 0|광주경신여자 g 사 0 681|광주공업 t 공 427 23|광주과학 s 공 215 59|광주동신 g 사 609 0|광주동신여자 g 사 0 720|광주숭일 g 사 375 424|광주예술 s 공 67 284|광주자연과학 t 공 199 268|광주제일 a 공 594 0|광주체육 s 공 146 124|국제 g 사 344 376|금파공업 t 사 335 72|금호 g 사 620 0|금호중앙여자 g 사 0 717|문정여자 g 공 0 752|빛고을 g 공 343 398|살레시오 g 사 705 0|서강 g 사 405 419|전남대학교사범대학부설 g 국 299 327|전남여자상업 t 사 0 368",
+"서구":"광덕 g 사 718 0|광주대동 g 사 549 0|광주서석 g 사 651 0|광주여자 g 공 0 721|상무 g 공 331 347|상일여자 a 공 0 574|전남 a 공 627 0|풍암 g 공 329 373"};
+const SCH=[];for(const gu in GJ)GJ[gu].split("|").forEach(x=>{const [n,t,f,m,w]=x.split(" ");const M=+m,W=+w;SCH.push({gu,n:n+"고",t,f,m:M,w:W,sx:M&&W?"공학":M?"남":"여"});});
+let gf="all";
+const cnt=k=>SCH.filter(s=>s.t===k).length;
+$("gjbar").innerHTML=Object.keys(GT).map(k=>`<div style="flex:${cnt(k)};background:${GT[k][1]}" title="${GT[k][0]} ${cnt(k)}교"><b>${cnt(k)}</b>${cnt(k)>4?GT[k][0]:""}</div>`).join("");
+const SXL={공학:"남녀공학",남:"남학생만",여:"여학생만"};
+const gjr=()=>{$("gjf").innerHTML=`<button type="button" class="chip" data-g="all" aria-pressed="${gf==="all"}">전체 ${SCH.length}교</button>`+Object.keys(GT).map(k=>`<button type="button" class="chip" data-g="${k}" aria-pressed="${gf===k}"><i style="background:${GT[k][1]}"></i>${GT[k][0]} ${cnt(k)}</button>`).join("");
+const gu=$("gjgu").value,sx=$("gjsex").value,q=$("gjq").value.trim();
+const l=SCH.filter(s=>(gf==="all"||s.t===gf)&&(!gu||s.gu===gu)&&(!sx||s.sx===sx)&&(!q||s.n.includes(q)));
+$("gjt").tBodies[0].innerHTML=l.map(s=>{const T=s.m+s.w,p=T?Math.round(s.m/T*100):0;return `<tr><td>${s.n}</td><td>${s.gu}</td><td><span class="tg"><i style="background:${GT[s.t][1]}"></i>${GT[s.t][0]}</span></td><td>${s.f}립</td><td><span class="sx">${SXL[s.sx]}</span></td><td class="num">${T.toLocaleString()}명</td><td class="num">${s.m} : ${s.w}<div class="mf" aria-hidden="true"><i style="width:${p}%;background:#0a5cff"></i><i style="width:${100-p}%;background:#d6337a"></i></div></td></tr>`}).join("")||`<tr><td colspan="7">조건에 맞는 학교가 없습니다.</td></tr>`;
+const c={공학:0,남:0,여:0};l.forEach(s=>c[s.sx]++);
+$("gjcount").textContent=`${l.length}교 표시 · 남녀공학 ${c.공학} · 남학생만 ${c.남} · 여학생만 ${c.여}`;};
+$("gjf").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;gf=b.dataset.g;gjr();});
+["gjgu","gjsex"].forEach(i=>$(i).addEventListener("change",gjr));$("gjq").addEventListener("input",gjr);gjr();
+
+/* 편성표 예시 — r:[구분, 교과, 과목, 학기별 학점 6칸, 태그] 태그: c 공통, d 학교지정, s 선택군, n 수능, p 선수→후속 */
+const PR=[
+["공통","국어","공통국어1 · 공통국어2",[4,4,0,0,0,0],"c"],
+["공통","수학","공통수학1 · 공통수학2",[4,4,0,0,0,0],"c"],
+["공통","영어","공통영어1 · 공통영어2",[4,4,0,0,0,0],"c"],
+["공통","사회","한국사1 · 한국사2",[3,3,0,0,0,0],"c n"],
+["공통","사회","통합사회1 · 통합사회2",[4,4,0,0,0,0],"c n"],
+["공통","과학","통합과학1 · 통합과학2",[4,4,0,0,0,0],"c n"],
+["공통","과학","과학탐구실험1 · 과학탐구실험2",[1,1,0,0,0,0],"c"],
+["일반","체육","체육1 · 체육2 · 운동과 건강 · 스포츠 생활1",[2,2,2,2,2,0],"d"],
+["일반","예술","음악 · 미술",[3,3,0,0,0,0],"d"],
+["일반","국어","문학 · 독서와 작문",[0,0,4,4,0,0],"d n"],
+["일반","수학","대수 · 미적분Ⅰ",[0,0,4,4,0,0],"d n p"],
+["일반","영어","영어Ⅰ · 영어Ⅱ",[0,0,4,4,0,0],"d n"],
+["일반","교양","진로와 직업 · 논리와 사고",[0,0,3,3,0,0],"d"],
+["선택A","택3","물리학, 화학, 생명과학, 지구과학, 세계시민과 지리, 사회와 문화, 현대사회와 윤리 (각 4학점)",[0,0,12,0,0,0],"s p"],
+["선택B","택3","역학과 에너지, 물질과 에너지, 세포와 물질대사, 지구시스템과학, 세계사, 경제, 윤리와 사상 (각 4학점)",[0,0,0,12,0,0],"s p"],
+["일반","수학","확률과 통계",[0,0,0,0,4,0],"d n"],
+["일반","영어","영어 독해와 작문",[0,0,0,0,4,0],"d"],
+["일반","교양","인간과 심리",[0,0,0,0,3,0],"d"],
+["선택C","택4","미적분Ⅱ, 기하, 경제 수학, 전자기와 양자, 화학 반응의 세계, 생물의 유전, 정치, 법과 사회, 주제 탐구 독서, 심화 영어 (각 4학점)",[0,0,0,0,16,0],"s p"],
+["일반","국어","화법과 언어",[0,0,0,0,0,4],"d n"],
+["진로","예술","음악 감상과 비평",[0,0,0,0,0,4],"d"],
+["일반","정보·외국어","정보 · 일본어",[0,0,0,0,0,7],"d"],
+["융합","교양","논술",[0,0,0,0,0,2],"d"],
+["선택D","택3","인공지능 수학, 실용 통계, 사회문제 탐구, 기후변화와 환경생태, 과학의 역사와 문화, 영미 문학 읽기, 금융과 경제생활, 국제 관계의 이해 (각 4학점)",[0,0,0,0,0,12],"s"]];
+const PM=[["all","전체 보기","#111418","표 전체입니다. 위에서 아래로 학년이 올라가고, 오른쪽 열이 학기별 학점입니다. 맨 아래 합계에서 학기당 교과 29학점, 창체 3학점, 3년 192학점을 확인하세요."],
+["c","공통과목","#111418","고1 1·2학기는 공통과목으로 채워져 있습니다. 어느 일반고나 거의 같으므로 고1 때 '고르는' 과목은 없습니다. 고1 성적의 기초가 되는 과목들입니다."],
+["d","학교 지정 과목","#0a5cff","선택군에 묶이지 않은 과목은 모든 학생이 듣습니다. 이 예시에서는 문학·대수·영어Ⅰ 등 수능과 직결되는 일반선택을 학교가 지정했습니다."],
+["s","선택 묶음 (택n)","#ff6b00","선택A '택3'은 2-1학기에 7과목 중 3과목을 고른다는 뜻입니다. 같은 묶음에 있는 물리학과 화학, 생명과학 중 3개까지만 함께 들을 수 있습니다. 묶음별 학점(4×3=12)이 학기 학점에 그대로 더해집니다."],
+["n","수능 관련 과목","#e6261f","2028 체제 수능 범위입니다. 국어(화법과 언어·독서와 작문·문학), 수학(대수·미적분Ⅰ·확률과 통계), 영어(영어Ⅰ·Ⅱ), 한국사, 통합사회·통합과학이 어느 학기에 있는지 보면 수능 준비 시기가 보입니다. 이 예시는 화법과 언어가 3-2학기에 있어 늦게 배우는 편입니다."],
+["p","선수→후속 연결","#00a05a","2-1 물리학·화학·생명과학(선택A) → 2-2 역학과 에너지·물질과 에너지·세포와 물질대사(선택B) → 3-1 전자기와 양자·화학 반응의 세계·생물의 유전(선택C)처럼 같은 과학을 학기마다 이어 고를 수 있는지 확인합니다. 수학도 미적분Ⅰ(2-2) → 미적분Ⅱ·기하(3-1)로 이어집니다."]];
+let pm="all";
+const SEM=[0,1,2,3,4,5];
+const ptr=()=>{const md=PM.find(x=>x[0]===pm);
+$("pmodes").innerHTML=PM.map(x=>`<button type="button" class="chip" data-m="${x[0]}" aria-pressed="${x[0]===pm}"><i style="background:${x[2]}"></i>${x[1]}</button>`).join("");
+$("pt").tBodies[0].innerHTML=PR.map(r=>{const tags=r[4].split(" ");const on=pm==="all"||tags.includes(pm);const isS=tags.includes("s");
+const name=isS?`<b>${r[0]} · ${r[1]}</b><span class="sub">${r[2]}</span>`:r[2];
+return `<tr class="${isS?"grp ":""}${pm!=="all"?(on?"hl":"dim"):""}" style="--hc:${md[2]}"><td class="k"><span class="ty">${isS?"선택군":tags.includes("c")?"공통":"학교 지정"}</span></td><td class="k">${isS?"":r[1]}</td><td>${name}</td>${SEM.map(i=>`<td class="c">${r[3][i]||""}</td>`).join("")}<td class="c">${r[3].reduce((a,b)=>a+b,0)}</td></tr>`;}).join("");
+const tot=SEM.map(i=>PR.reduce((a,r)=>a+r[3][i],0));const T=tot.reduce((a,b)=>a+b,0);
+$("pt").tFoot.innerHTML=`<tr><td colspan="3">교과 소계</td>${tot.map(x=>`<td class="c">${x}</td>`).join("")}<td class="c">${T}</td></tr><tr><td colspan="3">창의적 체험활동</td>${SEM.map(()=>`<td class="c">3</td>`).join("")}<td class="c">18</td></tr><tr><td colspan="3">총 이수 학점</td>${tot.map(x=>`<td class="c">${x+3}</td>`).join("")}<td class="c">${T+18}</td></tr>`;
+$("pexp").innerHTML=`<b>${md[1]}</b><br>${md[3]}`;};
+$("pmodes").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;pm=b.dataset.m;ptr();});ptr();
+
+/* 체크리스트 */
+const ckl=a=>a.map(x=>`<label class="ck"><input type="checkbox"><span>${x}</span></label>`).join("");
+$("outCk").innerHTML=ckl(["우리 학교에 같은 과목이 개설되어 있지 않은가","학생의 학년·대상·신청 요건에 맞는가","시간표·이동·온라인 수업에 참여할 수 있는가","이수 시 학점·성적·기록은 어떻게 처리되는가","신청 기한과 최종 개설 여부는 언제 확정되는가"]);
+$("planCk").innerHTML=ckl(["2027학년도 입학생용 편성표인가","학기별·3년 총 학점 확인 (192학점)","내 계열 핵심 과목이 개설되어 있는가","선수과목이 앞 학기에 있는가","원하는 과목들이 같은 선택군에 겹치지 않는가","수능 과목이 배치된 학기","공동교육과정·빛고을온학교 안내"]);
+$("afterList").innerHTML=ckl(["우리 학교 고2·3 개설 과목 목록 확인","희망 계열 핵심 과목이 개설되는지 확인","없으면 공동교육과정·빛고을온학교 수강 가능 여부 확인","고1 공통과목 교과서와 첫 시험 범위 확인","입학 전 학교 설명회·예비 소집 일정 메모"]);
+const W=[{t:"계획 → 실행 → 점검 → 수정",h:"자기주도성",a:["주간 계획표 만들기","매일 지킬 작은 약속 하나 정하기","일요일마다 점검하고 계획 고치기","수면·스마트폰 사용 규칙 정하기"]},
+{t:"읽기 → 질문 → 연결 → 표현",h:"독서·문해력",a:["진로 관련 책 1권 + 교양 1권","읽으며 궁금한 점 질문으로 적기","책 한 권마다 한 쪽 기록","새로 알게 된 학문·직업 용어 정리"]},
+{t:"경험 → 기록 → 대화 → 재탐색",h:"진로 탐색",a:["커리어넷 흥미·가치관 검사","관심 분야 두 가지 열어 두기","대학 학과 홈페이지 교육과정표 보기","가족에게 선택의 이유 말해 보기"]},
+{t:"진도보다 빈틈 메우기",h:"학습 기초",a:["중3 이차방정식·이차함수 복습","공통수학1 개념 1회독","영문법 정리와 매일 지문 1개","통합사회1·통합과학1 교과서 훑기"]}];
+$("weeks").innerHTML=W.map(w=>`<div class="wk"><span class="when">${w.t}</span><h3>${w.h}</h3>${ckl(w.a)}</div>`).join("");
+
+/* 워크시트 */
+$("rates").innerHTML=["국어","수학","영어","사회","과학"].map(s=>`<div class="rate"><span>${s}</span><div class="dots" data-r="${s}">${[1,2,3,4,5].map(n=>`<button type="button" aria-pressed="false" aria-label="${s} ${n}점">${n}</button>`).join("")}</div></div>`).join("");
+$("rates").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));});
+$("wants").innerHTML=ckl(["동아리 활동","탐구 보고서·프로젝트","대회·발표","봉사·멘토링","공동교육과정 수강","학생회·자치 활동"]);
+$("clearWs").addEventListener("click",()=>{document.querySelectorAll("#sheet input[type=text],#sheet textarea").forEach(x=>x.value="");document.querySelectorAll("#sheet input[type=checkbox]").forEach(x=>x.checked=false);document.querySelectorAll("#rates button").forEach(x=>x.setAttribute("aria-pressed","false"));});
+
+/* FAQ */
+const F=[["진로를 바꾸면 불리한가요?","탐색하다 진로가 바뀌는 것은 자연스럽습니다. 고1 2학기 과목선택 전이라면 영향이 거의 없고, 이후에도 수학 3과목(대수·미적분Ⅰ·확률과 통계)과 사회·과학 일반선택을 넓게 들어 두면 갈아타기 쉽습니다. 왜 바꿨는지 스스로 설명할 수 있으면 됩니다.","chg"],
+["내신과 수능 중 무엇이 중요해요?","둘 중 하나를 고르는 문제가 아닙니다. 전형마다 교과 성적, 과목 이수, 학생부 활동, 수능 최저기준을 반영하는 방식이 다릅니다. 고교 수업을 충실히 들으면 세 가지가 함께 쌓입니다."],
+["AI 시대에 유망한 직업을 골라야 하나요?","특정 직업의 미래를 단정하기보다 읽기·쓰기·수리적 사고, 문제 해결, 협업처럼 어디로든 옮겨 쓸 수 있는 역량을 기르는 편이 안전합니다."],
+["진로를 못 정했으면 자유전공(무전공)으로 가면 되나요?","대학들이 전공을 정하지 않고 뽑은 뒤 입학 후 전공을 고르게 하는 자유전공학부(무전공) 모집을 늘리고 있습니다. 광주에서도 전남대 자율전공학부, 조선대 자유전공학부가 있습니다. 다만 입학 후 인기 전공에 지원이 몰릴 수 있으니, 고교에서는 국어·수학·영어와 사회·과학 기초 과목을 넓게 이수해 두는 것이 좋습니다."],
+["광주에 있으니 지역 대학·지역 산업만 봐야 하나요?","지역 여건과 지역인재전형 같은 기회는 존중하되, 탐색 범위를 처음부터 좁힐 필요는 없습니다. 관심 분야를 넓게 열어 두세요."],
+["고1 때도 과목을 고르나요?","고1은 공통과목 중심입니다. 보통 고1 2학기에 고2·3 과목 수요조사와 수강 신청을 하므로, 고1 1학기 동안 진로 탐색을 해 두는 것이 중요합니다."],
+["진로를 아직 못 정했어요.","괜찮습니다. 고2에 대수·미적분Ⅰ·확률과 통계와 과학 일반선택 2과목 이상을 유지하면 문·이과 어느 쪽으로도 갈아타기 쉽습니다."],
+["5등급제에서 1등급은 몇 %인가요?","상위 10%입니다. 2등급은 누적 34%, 3등급은 누적 66%까지입니다. 성취도 A~E도 함께 기재됩니다."],
+["학점을 못 받으면 어떻게 되나요?","2026학년도부터 선택과목은 출석률 3분의 2 이상이면 이수됩니다. 고1 공통과목은 학업성취율 40%도 필요하며, 미달 시 보충 지도나 온라인 학점 취득으로 보완합니다."],
+["수능은 어떻게 바뀌나요?","2028학년도부터 통합형 수능입니다. 국어·수학에 선택과목이 없고, 수학은 대수·미적분Ⅰ·확률과 통계, 탐구는 통합사회·통합과학을 모두 봅니다. 2030학년도 시행계획으로 최종 확인하세요."],
+["의대 지역인재전형을 생각하고 있어요.","2022학년도 이후 중학교 입학자는 비수도권 지역 중학교 졸업과 중·고교 재학 기간 해당 지역 거주 요건이 붙습니다. 고교 진학 지역을 정할 때 함께 고려하세요."],
+["선행학습은 어디까지 해야 하나요?","진도보다 완성도가 먼저입니다. 중3 수학의 빈틈을 메우고 공통수학1 개념을 확실히 한 뒤 다음 단계로 가는 것을 권합니다."],
+["우리 학교에 원하는 과목이 없으면요?","공동교육과정(학교 간 연합), 빛고을온학교 과목으로 이수할 수 있습니다. 신청 시기를 담임·교육과정부에 미리 물어보세요."]];
+$("faqs").innerHTML=F.map(([q,a,id])=>`<details${id?` id="${id}"`:""}><summary>${q}</summary><p>${a}</p></details>`).join("");
+
+/* 시작: 질문 6가지 */
+const QS=[["학교 선택","어느 고등학교가 좋아요?","좋은 학교보다 나에게 맞는 학교를 찾아요","school","","#0a5cff"],
+["학교 생활","고등학교 가면 많이 어려워요?","3년의 과제와 시간표부터 봐요","credit","","#00a05a"],
+["진로 탐색","아직 꿈이 없는데요?","정해진 답 대신 탐색 계획을 세워요","sim","0","#ff6b00"],
+["과목 선택","무슨 과목을 선택해야 해요?","대학에서 배우는 것에서 거꾸로 찾아요","track","","#d6337a"],
+["대학 입시","내신과 수능 중 뭐가 중요해요?","대입이 보는 세 가지 자료를 알아봐요","credit","admit","#e6261f"],
+["변경 가능성","진로를 바꾸면 불리한가요?","바뀌어도 괜찮은 과목 설계를 알아봐요","faq","chg","#8b5a2b"]];
+$("qgrid").innerHTML=QS.map((q,i)=>`<button type="button" class="qc" data-i="${i}" style="--c:${q[5]}"><small>${q[0]}</small><b>“${q[1]}”</b><span>${q[2]}</span><em>바로 가기 →</em></button>`).join("");
+$("qgrid").addEventListener("click",e=>{const b=e.target.closest(".qc");if(!b)return;const q=QS[+b.dataset.i];
+if(q[3]==="sim"&&q[4]!==""){$("sure").value=q[4];st.tr="none";render();}
+try{history.replaceState(null,"","#"+q[3])}catch(_){}show(q[3],!q[4]||q[3]==="sim");
+if(q[4]&&q[3]!=="sim"){const el=$(q[4]);if(el){if(el.tagName==="DETAILS")el.open=true;setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"start"}),60);}}});
+
+/* 2학년 시간표 (연수자료 예시) */
+const TT=[["공통","선택 A","공통","선택 B","선택 C"],["선택 B","공통","선택 C","공통","공통"],["공통","공통","공통","선택 A","공통"],["선택 C","선택 B","공통","공통","선택 A"],["선택 D","공통","선택 E","동아리","공강"],["공통","선택 D","자율","선택 E","공통"]];
+$("tt").innerHTML=`<thead><tr><th>교시</th>${["월","화","수","목","금"].map(d=>`<th>${d}</th>`).join("")}</tr></thead><tbody>${TT.map((r,i)=>`<tr><th>${i+1}</th>${r.map(c=>`<td style="${c==="공통"?"background:#eef0f3":c.startsWith("선택")?"background:#ffe3cc;font-weight:700":"background:#fff;outline:1px dashed #5a6070"}">${c}</td>`).join("")}</tr>`).join("")}</tbody>`;
+
+/* 광주 지역대학 반영 교과 */
+const uvr=()=>{const u=$("uvu").value,q=$("uvq").value.trim();const l=UV.filter(r=>(!u||r[0]===u)&&(!q||r.join(" ").includes(q)));
+$("uvt").tBodies[0].innerHTML=l.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")||`<tr><td colspan="4">검색 결과가 없습니다.</td></tr>`;
+$("uvc").textContent=`${l.length}개 행 표시 (전체 ${UV.length}개 행)`;};
+$("uvu").addEventListener("change",uvr);$("uvq").addEventListener("input",uvr);uvr();
+
+/* 두 학교 비교 */
+const opt=SCH.map((x,i)=>`<option value="${i}">${x.n} (${x.gu}, ${GT[x.t][0]})</option>`).join("");
+$("cpa").innerHTML=opt;$("cpb").innerHTML=opt;
+$("cpa").value=String(SCH.findIndex(x=>x.n==="수완고"));$("cpb").value=String(SCH.findIndex(x=>x.n==="첨단고"));
+const CMPR=[["관심 과목 개설","sel",["확인 전","교내 정규 편성","공동교육과정 연계","빛고을온학교","개설 없음"]],["선택군 구성","txt","예: 과학 진로선택 다양"],["교과 연계 탐구 방식","txt","예: 발표 중심, 외부 프로젝트"],["통학 시간","txt","예: 약 20분"],["프로그램 연결성 (관심 교과·진로와 이어지나)","sel",["확인 전","○","△","×"]],["접근성 (누가 어떤 조건으로 참여하나)","sel",["확인 전","○","△","×"]],["지속성 (행사인가, 이어지는 학습인가)","sel",["확인 전","○","△","×"]],["자기주도성 (학생이 주제·방법을 설계하나)","sel",["확인 전","○","△","×"]],["성찰과 기록 (성장의 근거가 남나)","sel",["확인 전","○","△","×"]]];
+const cell=(r,j,side)=>r[1]==="sel"?`<select id="cp${side}${j}">${r[2].map(o=>`<option>${o}</option>`).join("")}</select>`:`<input type="text" id="cp${side}${j}" placeholder="${r[2]}">`;
+const cmpBase=()=>{const A=SCH[+$("cpa").value],B=SCH[+$("cpb").value];const row=(l,f)=>`<tr><td>${l}</td><td>${f(A)}</td><td>${f(B)}</td></tr>`;
+return row("학교",x=>`<b>${x.n}</b>`)+row("유형 · 설립",x=>`${GT[x.t][0]} · ${x.f}립`)+row("학생 구성",x=>SXL[x.sx])+row("학생 수 (남 : 여)",x=>`${(x.m+x.w).toLocaleString()}명 (${x.m} : ${x.w})`);};
+$("cmp").innerHTML=`<thead><tr><th>관찰 항목</th><th>학교 1</th><th>학교 2</th></tr></thead><tbody id="cmpBase">${cmpBase()}</tbody><tbody>${CMPR.map((r,j)=>`<tr><td><label for="cpA${j}">${r[0]}</label></td><td>${cell(r,j,"A")}</td><td>${cell(r,j,"B")}</td></tr>`).join("")}</tbody>`;
+["cpa","cpb"].forEach(i=>$(i).addEventListener("change",()=>{$("cmpBase").innerHTML=cmpBase();}));
+
+/* 워크시트 학생 상태 */
+let wst="";
+const wsr=()=>{$("wstate").innerHTML=NA.map(n=>`<button type="button" class="chip" data-k="${n.k}" aria-pressed="${wst===n.k}">${n.k} · ${n.t}</button>`).join("");const n=NA.find(x=>x.k===wst);$("wsHint").textContent=n?`먼저 물을 질문: ${n.q} → 다음 행동: ${n.a.join(", ")}`:"상태를 고르면 먼저 물을 질문과 다음 행동이 나옵니다.";};
+$("wstate").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;wst=wst===b.dataset.k?"":b.dataset.k;wsr();});wsr();
+$("clearWs").addEventListener("click",()=>{wst="";wsr();});
+
+/* 용어사전 */
+const GL=[["고교학점제","학생이 진로·적성에 따라 과목을 골라 듣고, 이수 기준을 넘은 학점을 쌓아 졸업하는 제도"],["학점","수업량 단위. 1학점은 50분 수업 16회이며 3년간 192학점을 채우면 졸업"],["공통과목","고1이 모두 배우는 기초 과목. 공통국어·공통수학·공통영어·한국사·통합사회·통합과학 등"],["일반선택","교과의 기본 내용을 배우는 선택과목. 대수, 미적분Ⅰ, 물리학, 문학 등"],["진로선택","진로에 맞춰 심화 내용을 배우는 과목. 미적분Ⅱ, 세포와 물질대사 등"],["융합선택","여러 교과를 잇거나 실생활에 적용하는 과목. 실용 통계, 기후변화와 환경생태 등"],["학교 지정 과목","선택군에 묶이지 않아 그 학교 학생이 모두 듣는 과목"],["선택군(택n)","같은 학기에 여러 과목 중 n개만 고르는 묶음"],["성취도","과목 성적을 A~E로 나타낸 절대평가 결과"],["석차등급","같은 과목 수강생 중 순위에 따른 1~5등급. 1등급은 상위 10%"],["학업성취율","과목 성적을 백분율로 나타낸 값. 고1 공통과목은 40% 이상이어야 학점 이수"],["최소 성취수준 보장지도","학점 이수 기준에 못 미칠 학생을 미리 돕는 보충 지도"],["미이수","이수 기준을 채우지 못해 그 과목 학점을 받지 못한 상태. 보충 학습으로 다시 이수 가능"],["창의적 체험활동","자율·자치, 동아리, 진로 활동. 3년간 18학점"],["공동교육과정","여러 학교가 함께 여는 수업. 우리 학교에 없는 과목을 들을 수 있음"],["빛고을온학교","광주 지역의 실시간 쌍방향 온라인 수업 과정"],["세특","학교생활기록부의 '세부능력 및 특기사항'. 과목별 수업 활동과 성장을 선생님이 기록"],["학생부교과전형","내신 성적(교과 성적) 중심으로 뽑는 수시 전형"],["학생부종합전형","성적과 함께 과목 이수, 세특, 활동 등 학생부 전체를 보고 뽑는 수시 전형"],["수능 최저학력기준","수시 합격에 필요한 최소 수능 등급 조건. 대학·전형마다 다름"],["지역인재전형","지역 학생을 따로 뽑는 전형. 의약 계열은 중학교부터 거주·재학 요건이 있음"],["권장과목","대학이 전공 공부에 도움이 된다고 안내하는 고교 과목. 지원 자격은 아님"],["자율형 공립고","교육과정을 자율적으로 운영하는 공립 일반계 고교. 광주는 5교"],["자유전공학부(무전공)","전공을 정하지 않고 입학한 뒤 대학에서 전공을 고르는 모집 단위"],["진로연계학기","학교급이 바뀌기 전 학기에 다음 학교 공부와 진로를 준비하는 교육과정. 중3 2학기에 운영"]];
+const glr=()=>{const q=$("glq").value.trim();const l=GL.filter(g=>!q||g[0].includes(q)||g[1].includes(q));$("gl").innerHTML=l.map(g=>`<div><b>${g[0]}</b><span>${g[1]}</span></div>`).join("")||'<p class="note">찾는 용어가 없습니다.</p>';};
+$("glq").addEventListener("input",glr);glr();
+
+/* 나의 3년 플래너 */
+const PFR=["중3 겨울방학","고1 1학기","고1 2학기","고2 1학기","고2 2학기","고3 1학기","고3 2학기"];
+const PFC=[["학업 목표","예: 공통수학1 개념 완성"],["과목 선택","예: 고2 물리학·화학 신청"],["탐구·활동","예: 과학 동아리, 독서 2권"],["진로","예: 관심 학과 2곳 교육과정 비교"]];
+$("pft").innerHTML=`<thead><tr><th>시기</th>${PFC.map(c=>`<th>${c[0]}</th>`).join("")}</tr></thead><tbody>${PFR.map((r,i)=>`<tr><td>${r}</td>${PFC.map((c,j)=>`<td><textarea id="pf${i}_${j}" aria-label="${r} ${c[0]}" placeholder="${i===0?c[1]:""}"></textarea></td>`).join("")}</tr>`).join("")}</tbody>`;
+$("pfFill").addEventListener("click",()=>{const t=st.tr==="none"?rank()[0]:T.find(x=>x.id===st.tr);
+const v=["고1 공통과목 준비 (공통수학1·공통영어1)","공통과목, 과목 수요조사 참여",`고2·3 수강 신청: ${t.g2.slice(0,4).join(", ")}`,`일반선택: ${t.g2.slice(0,3).join(", ")}`,`일반·진로선택: ${t.g2.slice(3).concat(t.g3.slice(0,1)).join(", ")}`,`진로·융합선택: ${t.g3.slice(1,4).join(", ")}`,`진로·융합선택: ${t.g3.slice(4).join(", ")||"수능 대비"}`];
+v.forEach((x,i)=>{$(`pf${i}_1`).value=x;});grow();});
+const grow=()=>document.querySelectorAll("#pft textarea").forEach(x=>{x.style.height="auto";x.style.height=Math.max(58,x.scrollHeight+2)+"px";});
+$("pft").addEventListener("input",e=>{if(e.target.tagName==="TEXTAREA"){e.target.style.height="auto";e.target.style.height=Math.max(58,e.target.scrollHeight+2)+"px";}});
+$("pfClear").addEventListener("click",()=>{document.querySelectorAll("#pft textarea").forEach(x=>x.value="");grow();});
+
+/* 탭 */
+const links=[...document.querySelectorAll(".nav a")];const VIEWS=links.map(a=>a.getAttribute("href").slice(1));
+VIEWS.forEach(v=>{const el=$(v);if(el)el.classList.add("view");});
+const NAMES=links.map(a=>a.querySelector("span").textContent);
+VIEWS.forEach((v,i)=>{const el=$(v);if(!el)return;const p=VIEWS[i-1],n=VIEWS[i+1];const d=document.createElement("div");d.className="stepnav";d.innerHTML=(p?`<a href="#${p}" data-go="${p}"><small>← 이전 단계</small>${NAMES[i-1]}</a>`:"")+(n?`<a class="nx" href="#${n}" data-go="${n}"><small>다음 단계 →</small>${NAMES[i+1]}</a>`:"");(el.querySelector(".wrap")||el).appendChild(d);d.addEventListener("click",e=>{const x=e.target.closest("a");if(!x)return;e.preventDefault();try{history.replaceState(null,"","#"+x.dataset.go)}catch(_){}show(x.dataset.go,true);});});
+const show=(v,scroll)=>{if(!VIEWS.includes(v))v=VIEWS[0];const ai=VIEWS.indexOf(v);document.querySelector(".pages").style.setProperty("--pg",links[ai].style.getPropertyValue("--tc"));VIEWS.forEach(x=>$(x).classList.toggle("on",x===v));links.forEach((a,i)=>{const on=i===ai;a.classList.toggle("on",on);a.classList.toggle("cur",on);a.classList.toggle("done",i<ai&&!a.classList.contains("ref"));a.setAttribute("aria-selected",on);});if(scroll){const n=document.querySelector(".nav");window.scrollTo({top:n.offsetTop,behavior:"smooth"});}const sc=document.querySelector(".nav .scroll"),cur=links[ai];if(sc&&cur)sc.scrollTo({left:cur.offsetLeft-sc.clientWidth/2+cur.clientWidth/2,behavior:"smooth"});};
+links.forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const v=a.getAttribute("href").slice(1);try{history.replaceState(null,"","#"+v)}catch(_){location.hash=v}show(v,true);}));
+window.addEventListener("hashchange",()=>show(location.hash.slice(1),true));
+show(location.hash.slice(1),false);
+}
+</script>
+</body>
+</html>
